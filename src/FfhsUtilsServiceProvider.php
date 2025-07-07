@@ -2,7 +2,6 @@
 
 namespace Ffhs\FfhsUtils;
 
-use Ffhs\FfhsUtils\Commands\FfhsUtilsCommand;
 use Ffhs\FfhsUtils\Testing\TestsFfhsUtils;
 use Filament\Support\Assets\Asset;
 use Filament\Support\Facades\FilamentAsset;
@@ -31,12 +30,10 @@ class FfhsUtilsServiceProvider extends PackageServiceProvider
             ->hasInstallCommand(function (InstallCommand $command) {
                 $command
                     ->publishConfigFile()
-                    ->publishMigrations()
-                    ->askToRunMigrations()
                     ->askToStarRepoOnGitHub('ffhs/filament-package_ffhs_utils');
             });
 
-        $configFileName = $package->shortName();
+        $configFileName = 'ffhs-utils';
 
         if (file_exists($package->basePath("/../config/{$configFileName}.php"))) {
             $package->hasConfigFile();
@@ -110,9 +107,7 @@ class FfhsUtilsServiceProvider extends PackageServiceProvider
      */
     protected function getCommands(): array
     {
-        return [
-            FfhsUtilsCommand::class,
-        ];
+        return [];
     }
 
     /**
@@ -144,8 +139,6 @@ class FfhsUtilsServiceProvider extends PackageServiceProvider
      */
     protected function getMigrations(): array
     {
-        return [
-            'create_filament-package_ffhs_utils_table',
-        ];
+        return [];
     }
 }
