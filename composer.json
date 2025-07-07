@@ -1,6 +1,7 @@
 {
     "name": "ffhs/filament-package_ffhs_utils",
-    "description": "This is my package filament-package_ffhs_utils",
+    "description": "",
+    "version": "0.0.1",
     "keywords": [
         "ffhs",
         "laravel",
