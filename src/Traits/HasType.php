@@ -29,7 +29,7 @@ trait HasType
             return null;
         }
 
-        return $this->$parentTypeClass::getTypeClassFromIdentifier($typeName);
+        return $this::$parentTypeClass::getTypeClassFromIdentifier($typeName);
     }
 
 }

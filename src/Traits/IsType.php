@@ -2,6 +2,7 @@
 
 namespace Ffhs\FfhsUtils\Traits;
 
+use Ffhs\FfhsUtils\Contracts\Type;
 use Illuminate\Support\Collection;
 
 trait IsType
@@ -17,6 +18,18 @@ trait IsType
         }
 
         return static::getTypeClassFromIdentifier($identifier)::make();
+    }
+
+    public static function getTypeIdentifierNameList(): array
+    {
+        return once(function () {
+            $list = [];
+            foreach (static::getTypeListConfig() as $typeClass) {
+                /** @var Type $typeClass */
+                $list[$typeClass::identifier()] = $typeClass::displayname();
+            }
+            return $list;
+        });
     }
 
     public static function getTypeClassFromIdentifier(string $identifier): ?string
@@ -36,13 +49,15 @@ trait IsType
 
     public static function getAllTypes(): ?array
     {
-        $allTypes = static::getTypeListConfig();
-        $output = [];
+        return once(function () {
+            $allTypes = static::getTypeListConfig();
+            $output = [];
 
-        foreach ($allTypes as $type) {
-            $output[$type::identifier()] = $type;
-        }
+            foreach ($allTypes as $type) {
+                $output[$type::identifier()] = $type;
+            }
 
-        return $output;
+            $output;
+        });
     }
 }
