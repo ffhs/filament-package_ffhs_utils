@@ -3,7 +3,7 @@
 namespace Ffhs\FfhsUtils\Types;
 
 
-use Filament\Support\Components\Component;
+use Filament\Schemas\Components\Component;
 
 class FastTypeSetting extends TypeSetting
 {
