@@ -57,7 +57,7 @@ trait IsType
                 $output[$type::identifier()] = $type;
             }
 
-            $output;
+            return $output;
         });
     }
 }
