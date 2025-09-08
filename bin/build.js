@@ -45,8 +45,8 @@ const defaultOptions = {
 
 compile({
     ...defaultOptions,
-    entryPoints: ['./resources/js/index.js'],
-    outfile: './resources/dist/filament-package_ffhs_utils.js',
+    entryPoints: ['./resources/js/components/drag-drop.js'],
+    outdir: './resources/dist/js/',
 }).then(() => {
-    console.log(`Build completed for filament-package_ffhs_utils.js`)
+    console.log(`Build completed for filament-package_ffhs_utils`)
 })

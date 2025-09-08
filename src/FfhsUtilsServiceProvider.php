@@ -2,10 +2,11 @@
 
 namespace Ffhs\FfhsUtils;
 
+use Filament\Support\Assets\AlpineComponent;
 use Filament\Support\Assets\Asset;
+use Filament\Support\Assets\Css;
 use Filament\Support\Facades\FilamentAsset;
 use Filament\Support\Facades\FilamentIcon;
-use Illuminate\Filesystem\Filesystem;
 use Spatie\LaravelPackageTools\Commands\InstallCommand;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
@@ -15,6 +16,7 @@ class FfhsUtilsServiceProvider extends PackageServiceProvider
     public static string $name = 'filament-package_ffhs_utils';
 
     public static string $viewNamespace = 'filament-package_ffhs_utils';
+    public static string $assetName = 'ffhs/filament-package_ffhs_utils';
 
     public function configurePackage(Package $package): void
     {
@@ -31,23 +33,21 @@ class FfhsUtilsServiceProvider extends PackageServiceProvider
                     ->askToStarRepoOnGitHub('ffhs/filament-package_ffhs_utils');
             });
 
-        $configFileName = 'ffhs-utils';
+//        $configFileName = 'ffhs_utils';
 
-        if (file_exists($package->basePath("/../config/{$configFileName}.php"))) {
-            $package->hasConfigFile();
-        }
+//        if (file_exists($package->basePath("/../config/{$configFileName}.php"))) {
+//            $package->hasConfigFile();
+//        }
 
-        if (file_exists($package->basePath('/../database/migrations'))) {
-            $package->hasMigrations($this->getMigrations());
-        }
+//        if (file_exists($package->basePath('/../database/migrations'))) {
+//            $package->hasMigrations($this->getMigrations());
+//        }
 
-        if (file_exists($package->basePath('/../resources/lang'))) {
-            $package->hasTranslations();
-        }
+//        if (file_exists($package->basePath('/../resources/lang'))) {
+//            $package->hasTranslations();
+//        }
 
-        if (file_exists($package->basePath('/../resources/views'))) {
-            $package->hasViews(static::$viewNamespace);
-        }
+        $package->hasViews(static::$viewNamespace);
     }
 
     public function packageRegistered(): void
@@ -72,21 +72,21 @@ class FfhsUtilsServiceProvider extends PackageServiceProvider
         FilamentIcon::register($this->getIcons());
 
         // Handle Stubs
-        if (app()->runningInConsole()) {
-            foreach (app(Filesystem::class)->files(__DIR__ . '/../stubs/') as $file) {
-                $this->publishes([
-                    $file->getRealPath() => base_path("stubs/filament-package_ffhs_utils/{$file->getFilename()}"),
-                ], 'filament-package_ffhs_utils-stubs');
-            }
-        }
+//        if (app()->runningInConsole()) {
+//            foreach (app(Filesystem::class)->files(__DIR__ . '/../stubs/') as $file) {
+//                $this->publishes([
+//                    $file->getRealPath() => base_path("stubs/filament-package_ffhs_utils/{$file->getFilename()}"),
+//                ], 'filament-package_ffhs_utils-stubs');
+//            }
+//        }
 
         // Testing
-//        Testable::mixin(new TestsFfhsUtils);
+        //Testable::mixin(new TestsFfhsUtils);
     }
 
     protected function getAssetPackageName(): ?string
     {
-        return 'ffhs/filament-package_ffhs_utils';
+        return static::$assetName;
     }
 
     /**
@@ -95,9 +95,8 @@ class FfhsUtilsServiceProvider extends PackageServiceProvider
     protected function getAssets(): array
     {
         return [
-            // AlpineComponent::make('filament-package_ffhs_utils', __DIR__ . '/../resources/dist/components/filament-package_ffhs_utils.js'),
-            // Css::make('filament-package_ffhs_utils-styles', __DIR__ . '/../resources/dist/filament-package_ffhs_utils.css'),
-            // Js::make('filament-package_ffhs_utils-scripts', __DIR__ . '/../resources/dist/filament-package_ffhs_utils.js'),
+            AlpineComponent::make('drag-drop', __DIR__ . '/../resources/dist/js/drag-drop.js'),
+            Css::make('drag-drop', __DIR__ . '/../resources/dist/css/drag-drop.css'),
         ];
     }
 

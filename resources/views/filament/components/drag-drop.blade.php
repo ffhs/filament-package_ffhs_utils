@@ -1,0 +1,54 @@
+@php
+    use Ffhs\FfhsUtils\FfhsUtilsServiceProvider;
+    use Filament\Support\Facades\FilamentAsset;
+@endphp
+
+<x-dynamic-component :component="$getFieldWrapperView()" :field="$field" xmlns:x-filament="http://www.w3.org/1999/html">
+
+    <div
+        x-load
+        x-load-src="{{FilamentAsset::getAlpineComponentSrc('drag-drop', FfhsUtilsServiceProvider::$assetName)}}"
+        x-data="dragDropGroup({
+            group: @js($getGroup()),
+            canSort: @js($canBeSorted()),
+            state: $wire.$entangle('{{ $getStatePath() }}'),
+            wire: $wire,
+        })"
+
+        x-load-css="['{{FilamentAsset::getStyleHref('drag-drop', package: FfhsUtilsServiceProvider::$assetName)}}']"
+        wire:loading.class="opacity-50"
+        wire:loading.attr="disabled"
+        class="drag-drop--group"
+    >
+        <x-filament::fieldset
+            class="grid grid-cols-[var(--cols-default)] lg:grid-cols-[var(--cols-lg)] gap-6 drag-drop__hover-effect drag-drop__fieldset"
+            style="
+                --cols-default: repeat({{$getColumns('lg')}}, minmax(0, 1fr));
+                --cols-lg: repeat({{$getColumns('lg')}}, minmax(0, 1fr));
+                --cols-parent: {{$getColumns('lg')}};
+                background: rgba(200, 200, 200, 0.1);
+    "
+        >
+            @foreach($getRawState() as $key => $state)
+
+                @php
+                    $gridColumn = $hasChildComponentNewRow($key);
+                    $gridColumn .= ($gridColumn ? ' /': '');
+                @endphp
+
+                <div style="
+                    touch-action: pan-y;
+                    grid-column: {{$gridColumn}} span {{$getChildComponentSize($key) ?? 1}};
+                ">
+                    <x-filament::section>
+                        {{$getChildSchema($key)}}
+                    </x-filament::section>
+                </div>
+            @endforeach
+
+
+        </x-filament::fieldset>
+
+
+    </div>
+</x-dynamic-component>
