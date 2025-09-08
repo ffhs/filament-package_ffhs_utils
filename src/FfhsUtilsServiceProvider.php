@@ -96,6 +96,7 @@ class FfhsUtilsServiceProvider extends PackageServiceProvider
     {
         return [
             AlpineComponent::make('drag-drop', __DIR__ . '/../resources/dist/js/drag-drop.js'),
+            AlpineComponent::make('drag-drop_action', __DIR__ . '/../resources/dist/js/drag-drop_action.js'),
             Css::make('drag-drop', __DIR__ . '/../resources/dist/css/drag-drop.css'),
         ];
     }

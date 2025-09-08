@@ -4,7 +4,7 @@ namespace Ffhs\FfhsUtils\Traits;
 
 trait HasChildComponentNewRow
 {
-    protected bool|\Closure $childComponentNewRow = true;
+    protected bool|\Closure $childComponentNewRow = false;
 
     public function childComponentNewRow(bool|\Closure $childComponentNewRow = true): static
     {

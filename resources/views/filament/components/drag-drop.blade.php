@@ -12,6 +12,7 @@
             group: @js($getGroup()),
             canSort: @js($canBeSorted()),
             state: $wire.$entangle('{{ $getStatePath() }}'),
+            statePath: @js($getStatePath()),
             wire: $wire,
         })"
 
@@ -29,7 +30,7 @@
                 background: rgba(200, 200, 200, 0.1);
     "
         >
-            @foreach($getRawState() as $key => $state)
+            @foreach($getRawState() ?? [] as $key => $state)
 
                 @php
                     $gridColumn = $hasChildComponentNewRow($key);

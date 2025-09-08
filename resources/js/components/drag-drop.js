@@ -1,8 +1,9 @@
-export default function dragDropGroup({group, canSort, state, wire,}) {
+export default function dragDropGroup({group, canSort, state, statePath, wire,}) {
     return {
         group: group,
         wire: wire,
         state: state,
+        statePath: statePath,
         sort: canSort,
         init() {
             const element = this.$el.querySelector('.drag-drop__fieldset');

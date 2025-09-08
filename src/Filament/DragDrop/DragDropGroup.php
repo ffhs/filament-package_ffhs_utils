@@ -6,9 +6,7 @@ use Ffhs\FfhsUtils\Traits\CanBeSort;
 use Ffhs\FfhsUtils\Traits\HasChildComponentNewRow;
 use Ffhs\FfhsUtils\Traits\HasChildComponentSizeUsing;
 use Ffhs\FfhsUtils\Traits\HasGroup;
-use Filament\Forms\Components\Concerns\CanGenerateUuids;
 use Filament\Forms\Components\Field;
-use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Group;
 
 class DragDropGroup extends Field
@@ -18,20 +16,8 @@ class DragDropGroup extends Field
     use HasChildComponentSizeUsing;
     use HasChildComponentNewRow;
     use HasGroup;
-    use CanGenerateUuids;
     use CanBeSort;
 
-    public function getRawState(): mixed
-    {
-        return [
-            'test1' => [
-                'name' => 'test1',
-            ],
-            'test2' => [
-                'name' => 'test2',
-            ]
-        ];
-    }
 
     public function getDefaultChildSchemas(): array
     {
@@ -58,13 +44,4 @@ class DragDropGroup extends Field
         return $schemas;
     }
 
-    protected function setUp(): void
-    {
-        parent::setUp();
-        $this->columns(2);
-        $this->columnSpanFull();
-        $this->schema([
-            TextInput::make('name'),
-        ]);
-    }
 }
