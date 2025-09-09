@@ -17,7 +17,7 @@ trait HasChildComponentSizeUsing
     public function getChildComponentSize(string $key): int
     {
         if ($this->getChildComponentSizeUsing) {
-            return $this->evaluate($this->getChildComponentSizeUsing, ['key' => $key]);
+            return $this->evaluate($this->getChildComponentSizeUsing, ['value' => $key]);
         }
 
         return 1;
