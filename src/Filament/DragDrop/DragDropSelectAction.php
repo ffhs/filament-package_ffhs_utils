@@ -34,9 +34,9 @@ class DragDropSelectAction extends DragDropAction
         return $this;
     }
 
-    public function flattBadges(): static
+    public function compactBadges(): static
     {
-        $this->view = 'filament-package_ffhs_utils::filament.components.drag-drop-actions.flatt_badges';
+        $this->view = 'filament-package_ffhs_utils::filament.components.drag-drop-actions.select_badges_compact';
         return $this;
     }
 
@@ -61,5 +61,13 @@ class DragDropSelectAction extends DragDropAction
         }
 
         return $icons ?? [];
+    }
+
+    protected function resolveDefaultClosureDependencyForEvaluationByName(string $parameterName): array
+    {
+        return match ($parameterName) {
+            'option' => [$this->getArguments()['option'] ?? null],
+            default => parent::resolveDefaultClosureDependencyForEvaluationByName($parameterName),
+        };
     }
 }

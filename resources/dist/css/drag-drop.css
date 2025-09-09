@@ -191,6 +191,9 @@
   .w-full {
     width: 100%;
   }
+  .grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
   .grid-cols-\[var\(--cols-default\)\] {
     grid-template-columns: var(--cols-default);
   }
@@ -227,6 +230,11 @@
       @media (hover: hover) {
         background-color: var(--expand-drag-drop-action--color-200);
       }
+    }
+  }
+  .lg\:grid-cols-1 {
+    @media (width >= 64rem) {
+      grid-template-columns: repeat(1, minmax(0, 1fr));
     }
   }
   .lg\:grid-cols-\[var\(--cols-lg\)\] {
