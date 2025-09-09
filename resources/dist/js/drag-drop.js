@@ -1,0 +1,23 @@
+// resources/js/components/drag-drop.js
+function dragDropGroup({ group, canSort, state, statePath, wire }) {
+  return {
+    group,
+    wire,
+    state,
+    statePath,
+    sort: canSort,
+    init() {
+      const element = this.$el.querySelector(".drag-drop__fieldset");
+      new Sortable(element, {
+        fallbackOnBody: true,
+        group,
+        animation: 150,
+        sort: canSort
+      });
+    }
+  };
+}
+export {
+  dragDropGroup as default
+};
+//# sourceMappingURL=data:application/json;base64,ewogICJ2ZXJzaW9uIjogMywKICAic291cmNlcyI6IFsiLi4vLi4vanMvY29tcG9uZW50cy9kcmFnLWRyb3AuanMiXSwKICAic291cmNlc0NvbnRlbnQiOiBbImV4cG9ydCBkZWZhdWx0IGZ1bmN0aW9uIGRyYWdEcm9wR3JvdXAoe2dyb3VwLCBjYW5Tb3J0LCBzdGF0ZSwgc3RhdGVQYXRoLCB3aXJlLH0pIHtcbiAgICByZXR1cm4ge1xuICAgICAgICBncm91cDogZ3JvdXAsXG4gICAgICAgIHdpcmU6IHdpcmUsXG4gICAgICAgIHN0YXRlOiBzdGF0ZSxcbiAgICAgICAgc3RhdGVQYXRoOiBzdGF0ZVBhdGgsXG4gICAgICAgIHNvcnQ6IGNhblNvcnQsXG4gICAgICAgIGluaXQoKSB7XG4gICAgICAgICAgICBjb25zdCBlbGVtZW50ID0gdGhpcy4kZWwucXVlcnlTZWxlY3RvcignLmRyYWctZHJvcF9fZmllbGRzZXQnKTtcbiAgICAgICAgICAgIG5ldyBTb3J0YWJsZShlbGVtZW50LCB7XG4gICAgICAgICAgICAgICAgZmFsbGJhY2tPbkJvZHk6IHRydWUsXG4gICAgICAgICAgICAgICAgZ3JvdXA6IGdyb3VwLFxuICAgICAgICAgICAgICAgIGFuaW1hdGlvbjogMTUwLFxuICAgICAgICAgICAgICAgIHNvcnQ6IGNhblNvcnQsXG4gICAgICAgICAgICB9KTtcbiAgICAgICAgfVxuICAgIH1cbn1cbiJdLAogICJtYXBwaW5ncyI6ICI7QUFBZSxTQUFSLGNBQStCLEVBQUMsT0FBTyxTQUFTLE9BQU8sV0FBVyxLQUFLLEdBQUc7QUFDN0UsU0FBTztBQUFBLElBQ0g7QUFBQSxJQUNBO0FBQUEsSUFDQTtBQUFBLElBQ0E7QUFBQSxJQUNBLE1BQU07QUFBQSxJQUNOLE9BQU87QUFDSCxZQUFNLFVBQVUsS0FBSyxJQUFJLGNBQWMsc0JBQXNCO0FBQzdELFVBQUksU0FBUyxTQUFTO0FBQUEsUUFDbEIsZ0JBQWdCO0FBQUEsUUFDaEI7QUFBQSxRQUNBLFdBQVc7QUFBQSxRQUNYLE1BQU07QUFBQSxNQUNWLENBQUM7QUFBQSxJQUNMO0FBQUEsRUFDSjtBQUNKOyIsCiAgIm5hbWVzIjogW10KfQo=

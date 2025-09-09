@@ -43,9 +43,8 @@ class FfhsUtilsServiceProvider extends PackageServiceProvider
 //            $package->hasMigrations($this->getMigrations());
 //        }
 
-//        if (file_exists($package->basePath('/../resources/lang'))) {
-//            $package->hasTranslations();
-//        }
+
+        $package->hasTranslations();
 
         $package->hasViews(static::$viewNamespace);
     }
@@ -97,6 +96,8 @@ class FfhsUtilsServiceProvider extends PackageServiceProvider
         return [
             AlpineComponent::make('drag-drop', __DIR__ . '/../resources/dist/js/drag-drop.js'),
             AlpineComponent::make('drag-drop_action', __DIR__ . '/../resources/dist/js/drag-drop_action.js'),
+            AlpineComponent::make('drag-drop_select_action',
+                __DIR__ . '/../resources/dist/js/drag-drop_select_action.js'),
             Css::make('drag-drop', __DIR__ . '/../resources/dist/css/drag-drop.css'),
         ];
     }

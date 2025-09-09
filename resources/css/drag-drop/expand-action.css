@@ -1,0 +1,38 @@
+.expand-action--group {
+    @apply bg-white dark:bg-gray-800;
+    @apply text-center text-sm select-none w-full;
+    @apply border-2 border-solid rounded-lg;
+    @apply border-[var(--expand-drag-drop-action--color-400)] dark:border-[var(--expand-drag-drop-action--color-800)];
+    @apply p-2 mt-10;
+    @apply shadow;
+    /* replaces box-shadow */
+    @apply transition-colors duration-300 ease-linear;
+    @apply bg-[var(--expand-drag-drop-action--color-100)];
+    @apply dark:bg-[var(--expand-drag-drop-action--color-900)];
+}
+
+/*.dark .expand-action--group {*/
+/*    background-color: var(--expand-drag-drop-action--color-900);*/
+/*}*/
+
+
+.expand-action--group:hover {
+    @apply shadow-lg;
+    /* stronger hover shadow */
+    @apply transition-[background] transition-[height] duration-1000 ease-in-out;
+}
+
+.expand-action--expand-action {
+    min-height: 2rem !important;
+    @apply font-semibold transition-all duration-75 w-full text-sm;
+}
+
+.expand-action--option-group {
+}
+
+
+.expand-action--option {
+    min-height: 2rem !important;
+    @apply rounded-lg w-full text-center justify-center;
+    @apply flex items-center;
+}
