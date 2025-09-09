@@ -12,12 +12,12 @@ use Filament\Schemas\Components\Group;
 class DragDropGroup extends Field
 {
     protected string $view = 'filament-package_ffhs_utils::filament.components.drag-drop';
+    protected \Closure|string|null $itemLabel = null;
 
     use HasChildComponentSizeUsing;
     use HasChildComponentNewRow;
     use HasGroup;
     use CanBeSort;
-
 
     public function getDefaultChildSchemas(): array
     {
@@ -44,4 +44,17 @@ class DragDropGroup extends Field
         return $schemas;
     }
 
+    public function itemLabel(\Closure|string|null $itemLabel = null): static
+    {
+        $this->itemLabel = $itemLabel;
+        return $this;
+    }
+
+    public function getItemLabel(string $key, array $item): ?string
+    {
+        if (is_string($this->itemLabel)) {
+            return $item[$this->itemLabel];
+        }
+        return $this->evaluate($this->itemLabel, ['value' => $key, 'item' => $item]);
+    }
 }

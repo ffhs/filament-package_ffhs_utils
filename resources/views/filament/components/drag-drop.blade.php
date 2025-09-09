@@ -41,9 +41,12 @@
                     touch-action: pan-y;
                     grid-column: {{$gridColumn}} span {{$getChildComponentSize($key) ?? 1}};
                 ">
-                    <x-filament::section>
+                    <x-filament::fieldset class="fi-section">
+                        <x-slot name="label">
+                            {{$getItemLabel($key, $state)}}
+                        </x-slot>
                         {{$getChildSchema($key)}}
-                    </x-filament::section>
+                    </x-filament::fieldset>
                 </div>
             @endforeach
 

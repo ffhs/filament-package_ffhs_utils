@@ -173,8 +173,14 @@
   .static {
     position: static;
   }
+  .mt-5 {
+    margin-top: calc(var(--spacing) * 5);
+  }
   .contents {
     display: contents;
+  }
+  .flex {
+    display: flex;
   }
   .grid {
     display: grid;
@@ -197,23 +203,45 @@
   .grid-cols-\[var\(--cols-default\)\] {
     grid-template-columns: var(--cols-default);
   }
+  .flex-col {
+    flex-direction: column;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .justify-center {
+    justify-content: center;
+  }
+  .gap-1 {
+    gap: calc(var(--spacing) * 1);
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
   .gap-6 {
     gap: calc(var(--spacing) * 6);
-  }
-  .bg-\[var\(--expand-drag-drop-action--color-50\)\] {
-    background-color: var(--expand-drag-drop-action--color-50);
   }
   .bg-\[var\(--expand-drag-drop-action--color-200\)\] {
     background-color: var(--expand-drag-drop-action--color-200);
   }
-  .bg-\[var\(--expand-drag-drop-action--color-300\)\] {
-    background-color: var(--expand-drag-drop-action--color-300);
-  }
-  .bg-\[var\(--expand-drag-drop-action--color-400\)\] {
-    background-color: var(--expand-drag-drop-action--color-400);
-  }
   .p-6 {
     padding: calc(var(--spacing) * 6);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .py-1 {
+    padding-block: calc(var(--spacing) * 1);
+  }
+  .py-2 {
+    padding-block: calc(var(--spacing) * 2);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .leading-none {
+    --tw-leading: 1;
+    line-height: 1;
   }
   .opacity-50 {
     opacity: 50%;
@@ -476,6 +504,10 @@
     outline: 1px auto -webkit-focus-ring-color;
   }
 }
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
 @property --tw-blur {
   syntax: "*";
   inherits: false;
@@ -614,6 +646,7 @@
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
+      --tw-leading: initial;
       --tw-blur: initial;
       --tw-brightness: initial;
       --tw-contrast: initial;
