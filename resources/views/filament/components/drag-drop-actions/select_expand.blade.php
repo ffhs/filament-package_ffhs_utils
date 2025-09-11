@@ -11,6 +11,11 @@
        $colorShade = $color;
     }
 @endphp
+
+<span class="fi-fo-field-label-content">
+    {{$getLabel()}}
+</span>
+
 <div
     x-load
     x-load-css="['{{FilamentAsset::getStyleHref('drag-drop', package: FfhsUtilsServiceProvider::$assetName)}}']"

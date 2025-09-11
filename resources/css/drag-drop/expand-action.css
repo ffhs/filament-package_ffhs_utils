@@ -3,7 +3,7 @@
     @apply text-center text-sm select-none w-full;
     @apply border-2 border-solid rounded-lg;
     @apply border-[var(--expand-drag-drop-action--color-400)] dark:border-[var(--expand-drag-drop-action--color-800)];
-    @apply p-2 mt-10;
+    @apply p-2 mt-2;
     @apply shadow;
     /* replaces box-shadow */
     @apply transition-colors duration-300 ease-linear;

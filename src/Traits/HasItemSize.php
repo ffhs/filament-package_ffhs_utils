@@ -6,9 +6,9 @@ use Closure;
 
 trait HasItemSize
 {
-    protected Closure|null|int $itemSize = null;
+    protected Closure|null|int|string $itemSize = null;
 
-    public function itemSize(Closure|null|int $getChildComponentSizeUsing = null): static
+    public function itemSize(Closure|null|int|string $getChildComponentSizeUsing = null): static
     {
         $this->itemSize = $getChildComponentSizeUsing;
         return $this;
@@ -17,7 +17,8 @@ trait HasItemSize
     public function getItemSize(string $key, array $itemState): int
     {
         if ($this->itemSize) {
-            return $this->evaluate($this->itemSize, ['value' => $key, 'itemState' => $itemState]);
+            $itemSize = $this->evaluate($this->itemSize, ['value' => $key, 'itemState' => $itemState]);
+            return $itemSize === 'full' ? -1 : $itemSize;
         }
 
         return 1;
