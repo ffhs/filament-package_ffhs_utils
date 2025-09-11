@@ -3,9 +3,10 @@
 namespace Ffhs\FfhsUtils\Filament\DragDrop;
 
 use Ffhs\FfhsUtils\Traits\CanBeSort;
-use Ffhs\FfhsUtils\Traits\HasChildComponentNewRow;
 use Ffhs\FfhsUtils\Traits\HasGroup;
 use Ffhs\FfhsUtils\Traits\HasItemColumn;
+use Ffhs\FfhsUtils\Traits\HasItemIcon;
+use Ffhs\FfhsUtils\Traits\HasItemLabel;
 use Ffhs\FfhsUtils\Traits\HasItemSize;
 use Filament\Forms\Components\Field;
 use Filament\Schemas\Components\Group;
@@ -13,13 +14,13 @@ use Filament\Schemas\Components\Group;
 class DragDropGroup extends Field
 {
     protected string $view = 'filament-package_ffhs_utils::filament.components.drag-drop';
-    protected \Closure|string|null $itemLabel = null;
 
     use HasItemSize;
-    use HasChildComponentNewRow;
+    use HasItemColumn;
+    use HasItemLabel;
+    use HasItemIcon;
     use HasGroup;
     use CanBeSort;
-    use HasItemColumn;
 
     public function getDefaultChildSchemas(): array
     {
@@ -44,19 +45,5 @@ class DragDropGroup extends Field
         }
 
         return $schemas;
-    }
-
-    public function itemLabel(\Closure|string|null $itemLabel = null): static
-    {
-        $this->itemLabel = $itemLabel;
-        return $this;
-    }
-
-    public function getItemLabel(string $key, array $item): ?string
-    {
-        if (is_string($this->itemLabel)) {
-            return $item[$this->itemLabel];
-        }
-        return $this->evaluate($this->itemLabel, ['value' => $key, 'itemState' => $item]);
     }
 }

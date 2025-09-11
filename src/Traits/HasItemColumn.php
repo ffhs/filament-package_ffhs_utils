@@ -8,7 +8,7 @@ trait HasItemColumn
 
     public function getItemColumn($key, $item): ?int
     {
-        return $this->evaluate($this->itemColumn, ['value' => $item, 'itemState' => $item]);
+        return $this->evaluate($this->itemColumn, ['value' => $key, 'itemState' => $item]);
     }
 
     public function itemColumn(\Closure|int|null $itemColumn): static
