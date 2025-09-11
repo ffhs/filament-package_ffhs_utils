@@ -18,6 +18,7 @@ export default function dragDropSelectAction({
                     pull: 'clone',
                     put: false
                 },
+                forceFallback: true,
                 filter: filters,
                 animation: 150,
                 sort: false,

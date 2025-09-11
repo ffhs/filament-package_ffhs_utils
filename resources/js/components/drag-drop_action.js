@@ -10,6 +10,7 @@ export default function dragDropAction({group, wire, alpineClickHandler, actionN
                     pull: 'clone',
                     put: false
                 },
+                forceFallback: true,
                 animation: 150,
                 sort: false,
                 onEnd: this.action,
