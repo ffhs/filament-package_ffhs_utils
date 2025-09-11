@@ -20,10 +20,11 @@
     x-load
     x-load-css="['{{FilamentAsset::getStyleHref('drag-drop', package: FfhsUtilsServiceProvider::$assetName)}}']"
     x-data="{ expended: false }"
+    wire:ignore.self
 
     class="fi-fo-component-ctn expand-action--group"
-    wire:ignore
     style="
+        height: fit-content !important;
         --expand-drag-drop-action--color-950: {{$colorShade[950]}};
         --expand-drag-drop-action--color-900: {{$colorShade[900]}};
         --expand-drag-drop-action--color-800: {{$colorShade[800]}};
@@ -57,7 +58,6 @@
     <div
         class="expand-action--option-group"
         x-show="expended" x-cloak
-        x-ignore
         x-load
         x-load-src="{{FilamentAsset::getAlpineComponentSrc('drag-drop_select_action', FfhsUtilsServiceProvider::$assetName)}}"
         x-data="dragDropSelectAction({
