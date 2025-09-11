@@ -39,7 +39,7 @@
 
                 <div style="
                     touch-action: pan-y;
-                    grid-column: {{$gridColumn}} span {{$getChildComponentSize($key, $itemState) ?? 1}};
+                    grid-column: {{$gridColumn}} span {{$getItemSize($key, $itemState) ?? 1}};
                     "
                 >
                     <x-filament::fieldset class="fi-section">

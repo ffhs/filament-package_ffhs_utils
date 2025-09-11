@@ -57,6 +57,6 @@ class DragDropGroup extends Field
         if (is_string($this->itemLabel)) {
             return $item[$this->itemLabel];
         }
-        return $this->evaluate($this->itemLabel, ['value' => $key, 'item' => $item]);
+        return $this->evaluate($this->itemLabel, ['value' => $key, 'itemState' => $item]);
     }
 }
