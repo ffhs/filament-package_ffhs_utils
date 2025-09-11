@@ -28,22 +28,23 @@
                 --cols-lg: repeat({{$getColumns('lg')}}, minmax(0, 1fr));
                 --cols-parent: {{$getColumns('lg')}};
                 background: rgba(200, 200, 200, 0.1);
-    "
+            "
         >
-            @foreach($getRawState() ?? [] as $key => $state)
+            @foreach($getRawState() ?? [] as $key => $itemState)
 
                 @php
-                    $gridColumn = $hasChildComponentNewRow($key);
+                    $gridColumn = $getItemColumn($key, $itemState);
                     $gridColumn .= ($gridColumn ? ' /': '');
                 @endphp
 
                 <div style="
                     touch-action: pan-y;
-                    grid-column: {{$gridColumn}} span {{$getChildComponentSize($key) ?? 1}};
-                ">
+                    grid-column: {{$gridColumn}} span {{$getChildComponentSize($key, $itemState) ?? 1}};
+                    "
+                >
                     <x-filament::fieldset class="fi-section">
                         <x-slot name="label">
-                            {{$getItemLabel($key, $state)}}
+                            {{$getItemLabel($key, $itemState)}}
                         </x-slot>
                         {{$getChildSchema($key)}}
                     </x-filament::fieldset>

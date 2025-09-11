@@ -4,8 +4,9 @@ namespace Ffhs\FfhsUtils\Filament\DragDrop;
 
 use Ffhs\FfhsUtils\Traits\CanBeSort;
 use Ffhs\FfhsUtils\Traits\HasChildComponentNewRow;
-use Ffhs\FfhsUtils\Traits\HasChildComponentSizeUsing;
 use Ffhs\FfhsUtils\Traits\HasGroup;
+use Ffhs\FfhsUtils\Traits\HasItemColumn;
+use Ffhs\FfhsUtils\Traits\HasItemSize;
 use Filament\Forms\Components\Field;
 use Filament\Schemas\Components\Group;
 
@@ -14,10 +15,11 @@ class DragDropGroup extends Field
     protected string $view = 'filament-package_ffhs_utils::filament.components.drag-drop';
     protected \Closure|string|null $itemLabel = null;
 
-    use HasChildComponentSizeUsing;
+    use HasItemSize;
     use HasChildComponentNewRow;
     use HasGroup;
     use CanBeSort;
+    use HasItemColumn;
 
     public function getDefaultChildSchemas(): array
     {
