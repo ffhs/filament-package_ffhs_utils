@@ -35,22 +35,30 @@
                 @php
                     $itemSize = $getItemSize($key, $itemState) ?? 1;
                     if($itemSize === -1){
-                        $grid =  '1 / -1';
+                        $classes = 'col-span-full';
+                        $style = '';
                     }
                     else{
                         $gridColumn = $getItemColumn($key, $itemState);
-                        $gridColumn .= ($gridColumn ? ' /': '');
 
-                        $grid =  $gridColumn . ' span ' . $itemSize;
+                        $classes = 'col-span-[var(--col-span-item)]';
+                        $style = '--col-span-item: min('. $itemSize .', var(--cols-parent)); ';
+
+                        if($gridColumn){
+                            $classes .= 'col-start-[var(--col-start-item)]';
+                            $style .= '--col-start-item: ' . $itemSize .'; ';
+                        }
+
                     }
                 @endphp
 
                 <div style="
                     touch-action: pan-y;
-                    grid-column: {{$grid}};
+                    {{$style}};
                     "
+                     class="{{$classes}}"
                 >
-                    <x-filament::fieldset class="fi-section">
+                    <x-filament::fieldset class="fi-section ">
                         <x-slot name="label">
                             <span class="flex gap-2">
                                 <x-filament::icon :icon="$getItemIcon($key, $itemState)" class="h-4.5 w-4.5 mt-0.75"/>

@@ -173,6 +173,15 @@
   .static {
     position: static;
   }
+  .col-span-\[var\(--col-span-item\)\] {
+    grid-column: span var(--col-span-item) / span var(--col-span-item);
+  }
+  .col-span-full {
+    grid-column: 1 / -1;
+  }
+  .col-start-\[var\(--col-start-item\)\] {
+    grid-column-start: var(--col-start-item);
+  }
   .mt-0\.75 {
     margin-top: calc(var(--spacing) * 0.75);
   }
@@ -220,9 +229,6 @@
   }
   .gap-2 {
     gap: calc(var(--spacing) * 2);
-  }
-  .gap-2\.5 {
-    gap: calc(var(--spacing) * 2.5);
   }
   .gap-6 {
     gap: calc(var(--spacing) * 6);
