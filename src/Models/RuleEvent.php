@@ -55,4 +55,9 @@ class RuleEvent extends Model implements EmbedRuleEvent
     {
         return FfhsRules::getEventTypeFromIdentifier($this->type);
     }
+
+    public function getRule(): Rule
+    {
+        return $this->rule;
+    }
 }

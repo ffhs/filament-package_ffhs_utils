@@ -4,7 +4,7 @@ namespace Ffhs\FfhsUtils\Traits\Rules;
 
 
 use BackedEnum;
-use Ffhs\FfhsUtils\Contracts\Rules\EmbedRule;
+use Ffhs\FfhsUtils\Contracts\Rules\EmbedRuleEvent;
 use Ffhs\FfhsUtils\Facades\FfhsRules;
 use Ffhs\FfhsUtils\Traits\HasStaticMake;
 use Illuminate\Support\Str;
@@ -30,12 +30,12 @@ trait IsEventType
 
     public function handle(
         string|BackedEnum $action,
-        EmbedRule $rule,
+        EmbedRuleEvent $ruleEvent,
         mixed &$target,
         array $arguments = [],
     ): mixed {
 
-        $triggerCallback = $rule->getTriggersCallback($target, $arguments);
+        $triggerCallback = $ruleEvent->getRule()->getTriggersCallback($target, $arguments);
 
         if (!$triggerCallback($arguments)) {
             return $target;
@@ -50,6 +50,6 @@ trait IsEventType
             return $target;
         }
 
-        return $this->$handleMethode($rule, $target, $arguments);
+        return $this->$handleMethode($ruleEvent, $target, $arguments);
     }
 }

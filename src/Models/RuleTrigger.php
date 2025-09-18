@@ -2,7 +2,9 @@
 
 namespace Ffhs\FfhsUtils\Models;
 
+use Ffhs\FfhsUtils\Contracts\Rules\EmbedRuleTrigger;
 use Ffhs\FfhsUtils\Contracts\Rules\TriggerType;
+use Ffhs\FfhsUtils\Facades\FfhsRules;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -34,7 +36,7 @@ use Illuminate\Support\Carbon;
  * @method static Builder<static>|RuleTrigger whereUpdatedAt($value)
  * @mixin \Eloquent
  */
-class RuleTrigger extends Model
+class RuleTrigger extends Model implements EmbedRuleTrigger
 {
     protected $fillable = [
         'rule_id',
@@ -55,8 +57,11 @@ class RuleTrigger extends Model
 
     public function getType(): TriggerType
     {
-        $configTriggers = config('ffhs_custom_forms.rule.trigger');
+        return FfhsRules::getTriggerTypeFromIdentifier($this->type);
+    }
 
-        return collect($configTriggers)->firstWhere(fn($type) => $type::identifier() === $this->type)::make();
+    public function getRule(): Rule
+    {
+        return $this->rule;
     }
 }

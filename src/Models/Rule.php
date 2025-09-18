@@ -42,9 +42,8 @@ class Rule extends Model implements EmbedRule
         return FfhsUtils::__('models.rule.' . implode('.', $args));
     }
 
-    public function handle(array $arguments, mixed $target): mixed
+    public function handle(string|\BackedEnum $action, array $arguments, mixed $target): mixed
     {
-        $triggers = $this->getTriggersCallback($target, $arguments);
         $events = $this->ruleEvents;
         $events = $events->sortBy('order');
 
@@ -52,7 +51,7 @@ class Rule extends Model implements EmbedRule
             /**@var RuleEvent $event */
             $targetResult = $event
                 ->getType()
-                ->handle($triggers, $arguments, $target, $event);
+                ->handle($action, $event, $target, $arguments);
 
             if (!is_null($targetResult)) {
                 $target = $targetResult;
@@ -64,7 +63,7 @@ class Rule extends Model implements EmbedRule
 
     public function getTriggersCallback(mixed $target, array $arguments): RuleTriggersCallback
     {
-        return new DefaultRuleTriggersCallback($this, $target, $arguments);
+        return once(fn() => new DefaultRuleTriggersCallback($this, $target, $arguments));
     }
 
     public function ruleTriggers(): HasMany

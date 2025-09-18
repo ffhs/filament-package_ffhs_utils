@@ -12,7 +12,7 @@ interface EmbedRule
 
     public function getEvents(): Collection;
 
-    public function handle(array $arguments, mixed $target): mixed;
+    public function handle(string|\BackedEnum $action, array $arguments, mixed $target): mixed;
 
     public function getTriggersCallback(mixed $target, array $arguments): RuleTriggersCallback;
 }

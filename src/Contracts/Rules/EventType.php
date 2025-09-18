@@ -9,7 +9,7 @@ interface EventType extends Type
 {
     public function handle(
         string|BackedEnum $action,
-        EmbedRule $rule,
+        EmbedRuleEvent $ruleEvent,
         mixed &$target,
         array $arguments = [],
     ): mixed;
