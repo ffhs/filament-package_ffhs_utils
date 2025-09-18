@@ -1,11 +1,11 @@
 <?php
 
-namespace Ffhs\FfhsUtilsFilament\Component\RuleEditor;
+namespace Ffhs\FfhsUtils\Filament\Components\RuleEditor;
 
-use Ffhs\FfhsUtils\Filament\DragDrop\DragDropGroup;
+use Ffhs\FfhsUtils\Contracts\Rules\TriggerType;
+use Ffhs\FfhsUtils\Filament\Components\DragDrop\DragDropGroup;
+use Ffhs\FfhsUtils\Filament\Components\ElevatedActions;
 use Ffhs\FfhsUtils\Traits\CanLoadDefaultFromComponents;
-use Ffhs\FfhsUtilsContracts\TriggerType;
-use Ffhs\FfhsUtilsFilament\Component\FormEditor\Field\ElevatedActions;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
 use Filament\Schemas\Components\Group;
@@ -22,7 +22,7 @@ class TriggerComponent extends DragDropGroup
         $this->label('Auslöser'); //ToDo Translate
         $this->itemLabel(fn($itemState) => empty($itemState['type']) ? '' : $this
             ->getTrigger($itemState['type'])
-            ?->getDisplayName() ?? ''
+            ?->displayname() ?? ''
         );
 
         $this->schema([
@@ -38,13 +38,13 @@ class TriggerComponent extends DragDropGroup
                 ->label('')
                 ->live()
                 ->afterStateUpdated(function ($set, $state) {
-                    $components = $this->getTrigger($state)?->getFormSchema() ?? [];
+                    $components = $this->getTrigger($state)?->getConfigurationSchema() ?? [];
                     $default = $this->loadDefaultFromComponents($components, null);
                     $set('data', $default);
                 }),
             Group::make()
                 ->statePath('data')
-                ->schema(fn($get) => $this->getTrigger($get('type'))?->getFormSchema() ?? [])
+                ->schema(fn($get) => $this->getTrigger($get('type'))?->getConfigurationSchema() ?? [])
         ]);
     }
 
@@ -53,7 +53,7 @@ class TriggerComponent extends DragDropGroup
         return collect($this->getTriggers())
             ->map(fn(TriggerType $trigger) => [
                 'identifier' => $trigger::identifier(),
-                'label' => $trigger->getDisplayName(),
+                'label' => $trigger->displayname(),
             ])
             ->pluck('label', 'identifier')
             ->toArray();

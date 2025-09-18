@@ -1,8 +1,10 @@
 <?php
 
-namespace Ffhs\FfhsUtilsFilament\Component\RuleEditor;
+namespace Ffhs\FfhsUtils\Filament\Components\RuleEditor;
 
-use Ffhs\FfhsUtilsContracts\TriggerType;
+
+use Closure;
+use Ffhs\FfhsUtils\Contracts\Rules\TriggerType;
 
 trait HasRuleTriggers
 {

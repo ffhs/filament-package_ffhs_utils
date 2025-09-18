@@ -1,6 +1,6 @@
 <?php
 
-namespace Ffhs\FfhsUtils\Filament\DragDrop;
+namespace Ffhs\FfhsUtils\Filament\Components\DragDrop;
 
 use Filament\Actions\Action;
 use Illuminate\View\ComponentAttributeBag;

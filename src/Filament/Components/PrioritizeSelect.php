@@ -53,7 +53,7 @@ class PrioritizeSelect extends Field
 
     public function getMaxItems(): ?int
     {
-        $optionAmounts = sizeof($this->getOptions());
+        $optionAmounts = count($this->getOptions());
         $minItems = $this->parentGetMaxItems() ?? 0;
 
         return $minItems > $optionAmounts ? $optionAmounts : $minItems;

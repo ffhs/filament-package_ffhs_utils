@@ -1,10 +1,10 @@
 <?php
 
-namespace Ffhs\FfhsUtilsFilament\Component\RuleEditor;
+namespace Ffhs\FfhsUtils\Filament\Components\RuleEditor;
 
-use Ffhs\FfhsUtils\Filament\DragDrop\DragDropGroup;
+use Ffhs\FfhsUtils\Contracts\Rules\EventType;
+use Ffhs\FfhsUtils\Filament\Components\DragDrop\DragDropGroup;
 use Ffhs\FfhsUtils\Traits\CanLoadDefaultFromComponents;
-use Ffhs\FfhsUtilsContracts\EventType;
 use Filament\Forms\Components\Select;
 use Filament\Schemas\Components\Group;
 
@@ -20,7 +20,7 @@ class EventComponent extends DragDropGroup
         $this->label('Ausführung'); //ToDo Translate
         $this->itemLabel(fn($itemState) => empty($itemState['type']) ? '' : $this
             ->getEvent($itemState['type'])
-            ->getDisplayName()
+            ?->displayname() ?? ''
         );
 
         $this->schema([
@@ -32,13 +32,13 @@ class EventComponent extends DragDropGroup
                 ->required()
                 ->live()
                 ->afterStateUpdated(function ($set, $state) {
-                    $components = $this->getEvent($state)?->getFormSchema() ?? [];
+                    $components = $this->getEvent($state)?->getConfigurationSchema() ?? [];
                     $default = $this->loadDefaultFromComponents($components, null);
                     $set('data', $default);
                 }),
 
             Group::make()
-                ->schema(fn($get) => $this->getEvent($get('type'))?->getFormSchema() ?? [])
+                ->schema(fn($get) => $this->getEvent($get('type'))?->getConfigurationSchema() ?? [])
                 ->statePath('data')
                 ->live()
         ]);
@@ -49,7 +49,7 @@ class EventComponent extends DragDropGroup
         return collect($this->getEvents())
             ->map(fn(EventType $events) => [
                 'identifier' => $events::identifier(),
-                'label' => $events->getDisplayName(),
+                'label' => $events->displayname(),
             ])
             ->pluck('label', 'identifier')
             ->toArray();

@@ -8,5 +8,5 @@ interface TriggerType extends Type
 {
     public function isTrigger(array $arguments, mixed &$target, EmbedRuleTrigger $trigger): bool;
 
-    public function getFormSchema(): array;
+    public function getConfigurationSchema(): array;
 }

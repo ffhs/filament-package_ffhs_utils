@@ -1,6 +1,6 @@
 <?php
 
-namespace Ffhs\FfhsUtilsFilament\Component\RuleEditor;
+namespace Ffhs\FfhsUtils\Filament\Components\RuleEditor;
 
 use Filament\Actions\Action;
 use Filament\Support\Colors\Color;

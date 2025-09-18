@@ -1,10 +1,10 @@
 <?php
 
-namespace Ffhs\FfhsUtilsFilament\Component\RuleEditor;
+namespace Ffhs\FfhsUtils\Filament\Components\RuleEditor;
 
-use Ffhs\FfhsUtils\Filament\DragDrop\DragDropGroup;
+use Ffhs\FfhsUtils\Filament\Components\DragDrop\DragDropGroup;
+use Ffhs\FfhsUtils\Filament\Components\ElevatedActions;
 use Ffhs\FfhsUtils\Traits\HasGroup;
-use Ffhs\FilamentPackageFfhsCustomForms\Filament\Component\FormEditor\Field\ElevatedActions;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Concerns\CanGenerateUuids;
 use Filament\Forms\Components\ToggleButtons;
@@ -12,9 +12,6 @@ use Filament\Notifications\Notification;
 use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Group;
 use Filament\Support\Colors\Color;
-
-//ToDo move in utils
-
 
 class RuleEditor extends Component
 {

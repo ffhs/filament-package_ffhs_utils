@@ -1,8 +1,9 @@
 <?php
 
-namespace Ffhs\FfhsUtilsFilament\Component\RuleEditor;
+namespace Ffhs\FfhsUtils\Filament\Components\RuleEditor;
 
-use Ffhs\FfhsUtilsContracts\EventType;
+use Closure;
+use Ffhs\FfhsUtils\Contracts\Rules\EventType;
 
 trait HasRuleEvents
 {
@@ -41,5 +42,4 @@ trait HasRuleEvents
 
         return $finalTypes;
     }
-
 }
