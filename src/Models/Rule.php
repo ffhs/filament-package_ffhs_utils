@@ -36,6 +36,7 @@ class Rule extends Model implements EmbedRule
     protected $fillable = [
         'is_or_mode',
     ];
+    protected ?DefaultRuleTriggersCallback $triggerCallback = null;
 
     public static function __(...$args): string
     {
@@ -63,7 +64,11 @@ class Rule extends Model implements EmbedRule
 
     public function getTriggersCallback(mixed $target, array $arguments): RuleTriggersCallback
     {
-        return once(fn() => new DefaultRuleTriggersCallback($this, $target, $arguments));
+        if ($this->triggerCallback) {
+            return $this->triggerCallback;
+        }
+        
+        return $this->triggerCallback = new DefaultRuleTriggersCallback($this, $target, $arguments);
     }
 
     public function ruleTriggers(): HasMany

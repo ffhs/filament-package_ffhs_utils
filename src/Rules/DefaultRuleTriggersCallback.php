@@ -3,6 +3,7 @@
 namespace Ffhs\FfhsUtils\Rules;
 
 use Ffhs\FfhsUtils\Contracts\Rules\EmbedRule;
+use Ffhs\FfhsUtils\Contracts\Rules\EmbedRuleTrigger;
 use Ffhs\FfhsUtils\Contracts\Rules\RuleTriggersCallback;
 
 class DefaultRuleTriggersCallback implements RuleTriggersCallback
@@ -19,12 +20,12 @@ class DefaultRuleTriggersCallback implements RuleTriggersCallback
         $isOrMode = $this->rule->isOrTriggers();
 
         foreach ($triggers as $trigger) {
-            /**@var RuleTrigger $trigger */
+            /**@var EmbedRuleTrigger $trigger */
             $triggered = $trigger
                 ->getType()
                 ->isTrigger($argumentsFinal, $this->target, $trigger);
 
-            if ($trigger->is_inverted) {
+            if ($trigger->isInverted()) {
                 $triggered = !$triggered;
             }
 
@@ -34,7 +35,7 @@ class DefaultRuleTriggersCallback implements RuleTriggersCallback
             }
 
             //AND Wenn nicht oder und nicht getriggert dann falsch
-            if ($isOrMode && !$triggered) {
+            if (!$isOrMode && !$triggered) {
                 return false;
             }
         }

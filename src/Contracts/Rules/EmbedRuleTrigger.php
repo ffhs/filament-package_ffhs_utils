@@ -8,4 +8,6 @@ interface EmbedRuleTrigger
 
     public function getRule(): EmbedRule;
 
+    public function isInverted(): bool;
+
 }

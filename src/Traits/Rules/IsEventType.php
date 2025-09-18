@@ -34,19 +34,20 @@ trait IsEventType
         mixed &$target,
         array $arguments = [],
     ): mixed {
+        if ($action instanceof BackedEnum) {
+            $action = $action->value;
+        }
+
+        $action = Str::studly($action);
+        $handleMethode = 'handle' . $action;
+
+        if (!method_exists($this, $handleMethode)) {
+            return $target;
+        }
 
         $triggerCallback = $ruleEvent->getRule()->getTriggersCallback($target, $arguments);
 
         if (!$triggerCallback($arguments)) {
-            return $target;
-        }
-
-        if ($action instanceof BackedEnum) {
-            $action = $action->value;
-        }
-        $action = Str::studly($action);
-        $handleMethode = 'handle' . $action;
-        if (!method_exists($this, $handleMethode)) {
             return $target;
         }
 

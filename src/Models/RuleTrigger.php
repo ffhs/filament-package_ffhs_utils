@@ -64,4 +64,9 @@ class RuleTrigger extends Model implements EmbedRuleTrigger
     {
         return $this->rule;
     }
+
+    public function isInverted(): bool
+    {
+        return $this->is_inverted;
+    }
 }
