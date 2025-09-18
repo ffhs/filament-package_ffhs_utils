@@ -47,7 +47,7 @@ trait IsType
     abstract public static function getTypeListConfig(): array;
 
 
-    public static function getAllTypes(): ?array
+    public static function getAllTypes(): array
     {
         return once(function () {
             $allTypes = static::getTypeListConfig();

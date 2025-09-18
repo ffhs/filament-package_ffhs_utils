@@ -10,9 +10,10 @@ interface Type
 
     public static function getTypeFromIdentifier(string $identifier): ?static;
 
-    public static function getTypeClassFromIdentifier(string $identifier): ?string;
-
-    public static function getAllTypes(): ?array;
+    /**
+     * @return array<Type>
+     */
+    public static function getAllTypes(): array;
 
     public static function displayname(): string;
 }

@@ -33,19 +33,10 @@ class FfhsUtilsServiceProvider extends PackageServiceProvider
                     ->askToStarRepoOnGitHub('ffhs/filament-package_ffhs_utils');
             });
 
-//        $configFileName = 'ffhs_utils';
 
-//        if (file_exists($package->basePath("/../config/{$configFileName}.php"))) {
-//            $package->hasConfigFile();
-//        }
-
-//        if (file_exists($package->basePath('/../database/migrations'))) {
-//            $package->hasMigrations($this->getMigrations());
-//        }
-
-
+        $package->hasConfigFile();
+        $package->hasMigrations($this->getMigrations());
         $package->hasTranslations();
-
         $package->hasViews(static::$viewNamespace);
     }
 
@@ -139,6 +130,8 @@ class FfhsUtilsServiceProvider extends PackageServiceProvider
      */
     protected function getMigrations(): array
     {
-        return [];
+        return [
+            'create_rules_tables'
+        ];
     }
 }
