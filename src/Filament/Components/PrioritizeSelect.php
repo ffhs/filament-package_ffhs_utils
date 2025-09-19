@@ -1,8 +1,9 @@
 <?php
 
-namespace Ffhs\FfhsUtils\Filament\Component;
+namespace Ffhs\FfhsUtils\Filament\Components;
 
 use Closure;
+use Filament\Forms\Components\Concerns\CanDisableOptions;
 use Filament\Forms\Components\Concerns\CanLimitItemsLength;
 use Filament\Forms\Components\Concerns\HasOptions;
 use Filament\Forms\Components\Field;
@@ -11,6 +12,7 @@ use Filament\Forms\Components\Select;
 class PrioritizeSelect extends Field
 {
     use HasOptions;
+    use CanDisableOptions;
     use CanLimitItemsLength {
         CanLimitItemsLength::getMinItems as protected parentGetMinItems;
         CanLimitItemsLength::getMaxItems as parentGetMaxItems;
@@ -53,7 +55,7 @@ class PrioritizeSelect extends Field
 
     public function getMaxItems(): ?int
     {
-        $optionAmounts = count($this->getOptions());
+        $optionAmounts = count($this->getEnabledOptions());
         $minItems = $this->parentGetMaxItems() ?? 0;
 
         return $minItems > $optionAmounts ? $optionAmounts : $minItems;
@@ -66,7 +68,7 @@ class PrioritizeSelect extends Field
 
     public function getMinItems(): ?int
     {
-        $optionAmounts = count($this->getOptions());
+        $optionAmounts = count($this->getEnabledOptions());
         $minItems = $this->parentGetMinItems() ?? 0;
 
         return $minItems > $optionAmounts ? $optionAmounts : $minItems;
@@ -107,9 +109,19 @@ class PrioritizeSelect extends Field
         return $this;
     }
 
+    public function countSelectedOptions(): int
+    {
+        return collect($this->getRawState())->filter(fn($state) => !is_null($state))->count();
+    }
+
     protected function getSelectComponents(): array
     {
         $maxSelect = $this->getMaxItems();
+        if ($maxSelect === 0) {
+            $maxSelect = $this->countSelectedOptions() + 1;
+            $maxOptions = count($this->getEnabledOptions());
+            $maxSelect = min($maxSelect, $maxOptions);
+        }
         $selects = [];
 
         for ($selectId = 0; $selectId < $maxSelect; $selectId++) {
@@ -146,8 +158,12 @@ class PrioritizeSelect extends Field
 
     protected function configureSingleSelectDisableOptionWhen(Select $select, int $selectId): Select
     {
-        return $select->disableOptionWhen(function ($get, $value) use ($selectId): bool {
-            for ($i = 0; $i < $this->getMaxItems(); $i++) {
+        return $select->disableOptionWhen(function ($get, $value, $label) use ($selectId): bool {
+            if ($this->isOptionDisabled($value, $label)) {
+                return true;
+            }
+
+            for ($i = 0; $i < $this->countSelectedOptions(); $i++) {
                 if ($i === $selectId) {
                     continue;
                 }
