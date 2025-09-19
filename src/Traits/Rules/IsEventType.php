@@ -9,6 +9,9 @@ use Ffhs\FfhsUtils\Facades\FfhsRules;
 use Ffhs\FfhsUtils\Traits\HasStaticMake;
 use Illuminate\Support\Str;
 
+/**
+ * @property static string $identifier
+ */
 trait IsEventType
 {
     use HasStaticMake;

@@ -75,7 +75,7 @@ class RuleEditor extends Component
                         EventComponent::make('events')
                             ->group(fn() => $this->getGroup() . '-events')
                             ->events(fn() => $this->getEvents()),
-                    ]),
+                    ])->columns(),
                 ])
         ];
     }
