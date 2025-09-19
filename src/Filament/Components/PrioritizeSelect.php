@@ -186,7 +186,7 @@ class PrioritizeSelect extends Field
                 return;
             }
 
-            for ($i = $selectId; $i < $this->getMaxItems(); $i++) {
+            for ($i = $selectId, $iMax = count($this->getRawState()); $i < $iMax; $i++) {
                 if ($this->getMinItems() <= $i) {
                     $set($this->getPreKey() . $i, null);
                 }
