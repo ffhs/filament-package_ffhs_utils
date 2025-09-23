@@ -182,11 +182,17 @@
   .col-start-\[var\(--col-start-item\)\] {
     grid-column-start: var(--col-start-item);
   }
+  .-mt-5 {
+    margin-top: calc(var(--spacing) * -5);
+  }
   .mt-0\.75 {
     margin-top: calc(var(--spacing) * 0.75);
   }
   .mt-5 {
     margin-top: calc(var(--spacing) * 5);
+  }
+  .-mr-1 {
+    margin-right: calc(var(--spacing) * -1);
   }
   .contents {
     display: contents;
@@ -251,6 +257,10 @@
   }
   .opacity-50 {
     opacity: 50%;
+  }
+  .invert {
+    --tw-invert: invert(100%);
+    filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
   }
   .filter {
     filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);

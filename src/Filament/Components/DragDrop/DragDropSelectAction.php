@@ -1,12 +1,11 @@
 <?php
 
-namespace Ffhs\FfhsUtils\Filament\DragDrop;
+namespace Ffhs\FfhsUtils\Filament\Components\DragDrop;
 
 use BackedEnum;
 use Closure;
 use Filament\Forms\Components\Concerns\CanDisableOptions;
 use Filament\Forms\Components\Concerns\HasOptions;
-use Filament\Forms\Components\Select;
 use Filament\Schemas\Concerns\HasColumns;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Contracts\Support\Htmlable;
@@ -23,7 +22,6 @@ class DragDropSelectAction extends DragDropAction
 
     public function badges(): static
     {
-        Select::
         $this->view = 'filament-package_ffhs_utils::filament.components.drag-drop-actions.select_badges';
         return $this;
     }
