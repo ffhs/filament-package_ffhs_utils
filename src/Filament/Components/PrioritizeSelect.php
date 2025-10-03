@@ -116,20 +116,23 @@ class PrioritizeSelect extends Field
 
     protected function getSelectComponents(): array
     {
-        $maxSelect = $this->getMaxItems();
-        if ($maxSelect === 0) {
-            $maxSelect = $this->countSelectedOptions() + 1;
-            $maxOptions = count($this->getEnabledOptions());
-            $maxSelect = min($maxSelect, $maxOptions);
-        }
-        $selects = [];
+        return once(function (): array {
+            $maxSelect = $this->getMaxItems();
+            if ($maxSelect === 0) {
+                $maxSelect = $this->countSelectedOptions() + 1;
+                $maxOptions = count($this->getEnabledOptions());
+                $maxSelect = min($maxSelect, $maxOptions);
+            }
 
-        for ($selectId = 0; $selectId < $maxSelect; $selectId++) {
-            $select = $this->getSingleSelect($selectId);
-            $selects[] = $this->mutateSelect($select, $selectId);
-        }
+            $selects = [];
 
-        return $selects;
+            for ($selectId = 0; $selectId < $maxSelect; $selectId++) {
+                $select = $this->getSingleSelect($selectId);
+                $selects[] = $this->mutateSelect($select, $selectId);
+            }
+
+            return $selects;
+        });
     }
 
     protected function getSingleSelect(int $selectId): Select
