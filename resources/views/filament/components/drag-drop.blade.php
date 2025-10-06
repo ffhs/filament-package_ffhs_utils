@@ -14,6 +14,7 @@
             state: $wire.$entangle('{{ $getStatePath() }}'),
             statePath: @js($getStatePath()),
             wire: $wire,
+            live: @js($isLive()),
         })"
 
         x-load-css="['{{FilamentAsset::getStyleHref('drag-drop', package: FfhsUtilsServiceProvider::$assetName)}}']"

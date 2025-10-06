@@ -1,10 +1,11 @@
-export default function dragDropGroup({group, canSort, state, statePath, wire,}) {
+export default function dragDropGroup({group, canSort, state, statePath, wire, live}) {
     return {
         group: group,
         wire: wire,
         state: state,
         statePath: statePath,
         sort: canSort,
+        live: live,
         init() {
             const element = this.$el.querySelector('.drag-drop__fieldset');
             new Sortable(element, {
@@ -17,22 +18,28 @@ export default function dragDropGroup({group, canSort, state, statePath, wire,})
                 preventOnFilter: false,
                 onEnd: (evt) => {
                     if (evt.oldIndex !== evt.newIndex) {
-                        // Konvertiere das Proxy-Objekt zu einem Array der Werte
+                        // Convert the state to an array of entries
                         const stateEntries = Object.entries(this.state);
 
-                        // Element von alter zu neuer Position verschieben
+                        // Move element from old to new position
                         const [movedEntry] = stateEntries.splice(evt.oldIndex, 1);
                         stateEntries.splice(evt.newIndex, 0, movedEntry);
 
-                        // Aktualisiere nur die lokalen Daten ohne Livewire-Update
+                        // Create new state object with reordered items
+                        const newState = {};
                         stateEntries.forEach(([key, value], index) => {
-                            // Aktualisiere die Position falls vorhanden
+                            // Update position if it exists
                             if (value && typeof value === 'object' && value.hasOwnProperty('position')) {
-                                this.state[key].position = index;
+                                value.position = index;
                             }
+                            newState[key] = value;
                         });
 
-                        // Kein wire.set() - nur lokale Änderungen
+                        // Update Livewire state
+                        this.state = newState;
+
+                        // Optional: Explicitly notify Livewire (if entangle doesn't trigger)
+                        this.$wire.set(this.statePath, newState, live);
                     }
                 }
             });
