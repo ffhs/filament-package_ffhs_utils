@@ -13,6 +13,8 @@ export default function dragDropGroup({group, canSort, state, statePath, wire,})
                 group: group,
                 animation: 150,
                 sort: canSort,
+                filter: '.drag_drop--item:not(.drag-drop--group)',
+                preventOnFilter: false,
                 onEnd: (evt) => {
                     if (evt.oldIndex !== evt.newIndex) {
                         // Konvertiere das Proxy-Objekt zu einem Array der Werte

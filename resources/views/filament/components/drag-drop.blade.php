@@ -58,14 +58,16 @@
                     "
                      class="{{$classes}}"
                 >
-                    <x-filament::fieldset class="fi-section ">
+                    <x-filament::fieldset class="fi-section">
                         <x-slot name="label">
                             <span class="flex gap-2">
                                 <x-filament::icon :icon="$getItemIcon($key, $itemState)" class="h-4.5 w-4.5 mt-0.75"/>
                                 {!!$getItemLabel($key, $itemState)!!}
                             </span>
                         </x-slot>
-                        {{$getChildSchema($key)}}
+                        <div class="drag_drop--item">
+                            {{$getChildSchema($key)}}
+                        </div>
                     </x-filament::fieldset>
                 </div>
             @endforeach
