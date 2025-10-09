@@ -3,6 +3,7 @@
 namespace Ffhs\FfhsUtils\Types;
 
 use Closure;
+use Exception;
 use Filament\Schemas\Components\Component;
 use Illuminate\Contracts\Database\Eloquent\Castable;
 use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
@@ -24,7 +25,7 @@ abstract class TypeSetting implements Castable
 
     public static function make(string $key): static
     {
-        return app(static::class, $key);
+        return app(static::class, ['key' => $key]);
     }
 
     public static function loadFromModel(mixed $setting, string $key, Model $model): static
@@ -92,6 +93,10 @@ abstract class TypeSetting implements Castable
 
     public function modifySettingsComponent(string $name): Component
     {
+        if (!method_exists($this, 'getComponent')) {
+            throw new Exception('Method getComponent not found');
+        }
+
         if (is_null($this->modifyComponentUsing)) {
             return $this->getComponent($name);
         }

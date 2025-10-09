@@ -5,6 +5,9 @@ namespace Ffhs\FfhsUtils\Traits\Rules;
 use Ffhs\FfhsUtils\Facades\FfhsRules;
 use Ffhs\FfhsUtils\Traits\HasStaticMake;
 
+/**
+ * @phpstan-ignore trait.unused
+ */
 trait IsTriggerType
 {
     use HasStaticMake;

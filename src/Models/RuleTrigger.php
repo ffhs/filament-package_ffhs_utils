@@ -14,7 +14,7 @@ use Illuminate\Support\Carbon;
  *
  *
  * @property int $id
- * @property int $is_inverted
+ * @property bool $is_inverted
  * @property int $order
  * @property string $type
  * @property array<array-key, mixed>|null $data

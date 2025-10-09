@@ -5,6 +5,8 @@ namespace Ffhs\FfhsUtils\Traits;
 use Ffhs\FfhsUtils\Contracts\Type;
 use Illuminate\Support\Collection;
 
+
+/** @phpstan-ignore trait.unused */
 trait IsType
 {
     use HasStaticMake;

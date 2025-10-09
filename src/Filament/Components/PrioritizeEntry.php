@@ -9,7 +9,7 @@ class PrioritizeEntry extends TextEntry
     /**
      * Verarbeitet die priorisierten Antworten und formatiert sie entsprechend
      */
-    public function formatPrioritizedState(array $answer, $stateList, string $translatedSelect): static
+    public function formatPrioritizedState(?array $answer, $stateList, string $translatedSelect): static
     {
         if (!is_array($answer)) {
             $answer = [];
@@ -23,7 +23,8 @@ class PrioritizeEntry extends TextEntry
 
             $selectId = str_replace('prioritized_', '', $key);
             $name = $stateList->toArray()[$value] ?? '';
-            $cleanedAnswers[$selectId] = ($selectId + 1) . '. ' . $translatedSelect . ': ' . $name;
+            $selectedIdNormalized = ((int)($selectId) + 1);
+            $cleanedAnswers[$selectId] = $selectedIdNormalized . '. ' . $translatedSelect . ': ' . $name;
         }
 
         ksort($cleanedAnswers, SORT_NUMERIC);
@@ -36,7 +37,9 @@ class PrioritizeEntry extends TextEntry
      */
     public function prioritizedBadgeColor(string $color = 'primary'): static
     {
-        return $this->badge($color);
+        return $this
+            ->badge(true)
+            ->color($color);
     }
 
     /**

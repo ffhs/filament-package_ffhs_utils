@@ -10,7 +10,8 @@ use Ffhs\FfhsUtils\Traits\HasStaticMake;
 use Illuminate\Support\Str;
 
 /**
- * @property static string $identifier
+ * @property static|string $identifier
+ * @phpstan-ignore trait.unused
  */
 trait IsEventType
 {
