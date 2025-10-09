@@ -6,6 +6,7 @@
 <x-dynamic-component :component="$getFieldWrapperView()" :field="$field" xmlns:x-filament="http://www.w3.org/1999/html">
 
     <div
+        wire:ignore.self
         x-load
         x-load-src="{{FilamentAsset::getAlpineComponentSrc('drag-drop', FfhsUtilsServiceProvider::$assetName)}}"
         x-load-css="['{{FilamentAsset::getStyleHref('drag-drop', package: FfhsUtilsServiceProvider::$assetName)}}']"
@@ -15,6 +16,7 @@
             state: $wire.$entangle('{{ $getStatePath() }}'),
             statePath: @js($getStatePath()),
             wire: $wire,
+            orderKey: @js($getOrderKey()),
             live: @js($isLive()),
         })"
         wire:loading.class="opacity-50"
