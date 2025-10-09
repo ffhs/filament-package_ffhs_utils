@@ -8,6 +8,7 @@
     <div
         x-load
         x-load-src="{{FilamentAsset::getAlpineComponentSrc('drag-drop', FfhsUtilsServiceProvider::$assetName)}}"
+        x-load-css="['{{FilamentAsset::getStyleHref('drag-drop', package: FfhsUtilsServiceProvider::$assetName)}}']"
         x-data="dragDropGroup({
             group: @js($getGroup()),
             canSort: @js($canBeSorted()),
@@ -16,8 +17,6 @@
             wire: $wire,
             live: @js($isLive()),
         })"
-
-        x-load-css="['{{FilamentAsset::getStyleHref('drag-drop', package: FfhsUtilsServiceProvider::$assetName)}}']"
         wire:loading.class="opacity-50"
         wire:loading.attr="disabled"
         class="drag-drop--group"
@@ -66,7 +65,7 @@
                                 {!!$getItemLabel($key, $itemState)!!}
                             </span>
                         </x-slot>
-                        <div class="drag_drop--item">
+                        <div class="m-1">
                             {{$getChildSchema($key)}}
                         </div>
                     </x-filament::fieldset>

@@ -17,7 +17,7 @@ export default function dragDropGroup({group, canSort, state, statePath, wire, l
                 filter: '.drag_drop--item:not(.drag-drop--group)',
                 preventOnFilter: false,
                 onEnd: (evt) => {
-                    if (evt.oldIndex !== evt.newIndex) {
+                    if (evt.oldIndex !== evt.newIndex && evt.from === evt.to) {
                         // Convert the state to an array of entries
                         const stateEntries = Object.entries(this.state);
 
@@ -39,7 +39,8 @@ export default function dragDropGroup({group, canSort, state, statePath, wire, l
                         this.state = newState;
 
                         // Optional: Explicitly notify Livewire (if entangle doesn't trigger)
-                        this.$wire.set(this.statePath, newState, live);
+
+                        wire.set(this.statePath, newState);
                     }
                 }
             });
