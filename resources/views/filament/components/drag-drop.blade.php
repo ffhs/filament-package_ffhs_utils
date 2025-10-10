@@ -13,7 +13,7 @@
         x-data="dragDropGroup({
             group: @js($getGroup()),
             canSort: @js($canBeSorted()),
-            state: $wire.$entangle('{{ $getStatePath() }}'),
+{{--            state: $wire.$entangle('{{ $getStatePath() }}'),--}}
             statePath: @js($getStatePath()),
             wire: $wire,
             orderKey: @js($getOrderKey()),
