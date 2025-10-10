@@ -6,18 +6,19 @@
 <x-dynamic-component :component="$getFieldWrapperView()" :field="$field" xmlns:x-filament="http://www.w3.org/1999/html">
 
     <div
+        wire:ignore.self
         x-load
         x-load-src="{{FilamentAsset::getAlpineComponentSrc('drag-drop', FfhsUtilsServiceProvider::$assetName)}}"
+        x-load-css="['{{FilamentAsset::getStyleHref('drag-drop', package: FfhsUtilsServiceProvider::$assetName)}}']"
         x-data="dragDropGroup({
             group: @js($getGroup()),
             canSort: @js($canBeSorted()),
-            state: $wire.$entangle('{{ $getStatePath() }}'),
+{{--            state: $wire.$entangle('{{ $getStatePath() }}'),--}}
             statePath: @js($getStatePath()),
             wire: $wire,
+            orderKey: @js($getOrderKey()),
             live: @js($isLive()),
         })"
-
-        x-load-css="['{{FilamentAsset::getStyleHref('drag-drop', package: FfhsUtilsServiceProvider::$assetName)}}']"
         wire:loading.class="opacity-50"
         wire:loading.attr="disabled"
         class="drag-drop--group"
@@ -66,7 +67,7 @@
                                 {!!$getItemLabel($key, $itemState)!!}
                             </span>
                         </x-slot>
-                        <div class="drag_drop--item">
+                        <div class="m-1">
                             {{$getChildSchema($key)}}
                         </div>
                     </x-filament::fieldset>

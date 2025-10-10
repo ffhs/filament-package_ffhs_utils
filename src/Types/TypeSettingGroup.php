@@ -20,7 +20,7 @@ class TypeSettingGroup
 
     public static function make(string $name, array $typeOptions, ?string $icon = null): static
     {
-        return new static($name, $typeOptions, $icon);
+        return app(static::class, ['name' => $name, 'typeOptions' => $typeOptions, 'icon' => $icon]);
     }
 
     public function mergeTypeOptions(array $typeOptions): static
@@ -32,7 +32,7 @@ class TypeSettingGroup
         return $this;
     }
 
-    public function addTypeOptions($key, TypeOption $typeOption): static
+    public function addTypeOptions(string|int $key, TypeSetting $typeOption): static
     {
         $this->typeOptions[$key] = $typeOption;
 
@@ -45,8 +45,8 @@ class TypeSettingGroup
             $data = [];
 
             foreach ($this->getTypeSettings() as $key => $extraTypeOption) {
-                /**@var TypeOption $extraTypeOption */
-                $data[] = $extraTypeOption->getModifyOptionComponent($key);
+                /**@var TypeSetting $extraTypeOption */
+                $data[] = $extraTypeOption->getSettingComponent($key);
             }
 
             return Section::make($this->getName())

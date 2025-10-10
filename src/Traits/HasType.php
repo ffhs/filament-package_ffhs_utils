@@ -4,6 +4,8 @@ namespace Ffhs\FfhsUtils\Traits;
 
 use Ffhs\FfhsUtils\Contracts\Type;
 
+
+/** @phpstan-ignore trait.unused */
 trait HasType
 {
     protected string $typeAttribute = 'type';

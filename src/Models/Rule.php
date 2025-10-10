@@ -14,7 +14,7 @@ use Illuminate\Support\Carbon;
 
 /**
  * @property int $id
- * @property int $is_or_mode
+ * @property bool $is_or_mode
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property-read string $cache_key_for
@@ -67,7 +67,7 @@ class Rule extends Model implements EmbedRule
         if ($this->triggerCallback) {
             return $this->triggerCallback;
         }
-        
+
         return $this->triggerCallback = new DefaultRuleTriggersCallback($this, $target, $arguments);
     }
 

@@ -5,6 +5,7 @@ namespace Ffhs\FfhsUtils\Traits;
 use Filament\Schemas\Components\Group;
 use Filament\Schemas\Schema;
 
+/** @phpstan-ignore trait.unused */
 trait HasExtraSideComponents
 {
     protected \Closure|array $extraSideComponents = [];

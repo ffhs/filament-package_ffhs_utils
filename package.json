@@ -5,7 +5,7 @@
         "dev:styles-drag-drop": "npx tailwindcss -i resources/css/drag-drop/drag-drop.css -o ./resources/dist/css/drag-drop.css --postcss --watch",
         "build:styles-drag-drop": "npx tailwindcss -i resources/css/drag-drop/drag-drop.css -o ./resources/dist/css/drag-drop.css --postcss --minify",
         "dev:scripts": "node bin/build.js --dev",
-        "dev:update": "watch 'cd ../../../ && ./vendor/bin/sail artisan filament:assets' ./",
+        "dev:update": "watch 'cd ../../../ && ./vendor/bin/sail artisan filament:assets' ./resources/dist/",
         "dev": "npm-run-all --parallel dev:*",
         "build": "npm-run-all --parallel build:*",
         "build:scripts": "node bin/build.js"
