@@ -22,7 +22,7 @@ export default function dragDropGroup({group, canSort, statePath, wire, orderKey
             });
         },
         reCreateOrderFromArray(stateEntries) {
-            stateEntries.forEach(([_, value], index) => value[orderKey] = index)
+            stateEntries.forEach(([_, object], index) => object[orderKey] = index)
 
             return stateEntries
         },
@@ -51,10 +51,6 @@ export default function dragDropGroup({group, canSort, statePath, wire, orderKey
             // Item moved between different groups
             const state = wire.get(this.statePath);
             let stateEntries = this.getStateEntriesArray(state);
-
-            console.log(evt.oldIndex)
-            console.log(JSON.parse(JSON.stringify(stateEntries)))
-            console.log('-----------')
 
             // Remove the item from source group
             stateEntries.splice(evt.oldIndex, 1);

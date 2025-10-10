@@ -52,6 +52,7 @@ class DragDropGroup extends Field
 
         $this->rawState($rawState);
 
+
         return $rawState;
     }
 
