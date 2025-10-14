@@ -139,7 +139,7 @@ class PrioritizeSelect extends Field
     {
         $id = $this->getPreKey() . $selectId;
 
-        $select = Select::make($id)->options($this->options);
+        $select = Select::make($id)->options($this->getOptions(...));
         $select = $this->configureSingleSelectRequired($select, $selectId);
         $select = $this->configureSingleSelectDisableOptionWhen($select, $selectId);
         $select = $this->configureDynamicSelectReset($select, $selectId);
