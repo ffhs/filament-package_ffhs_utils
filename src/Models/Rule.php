@@ -64,11 +64,7 @@ class Rule extends Model implements EmbedRule
 
     public function getTriggersCallback(mixed $target, array $arguments): RuleTriggersCallback
     {
-        if ($this->triggerCallback) {
-            return $this->triggerCallback;
-        }
-
-        return $this->triggerCallback = new DefaultRuleTriggersCallback($this, $target, $arguments);
+        return new DefaultRuleTriggersCallback($this, $target, $arguments);
     }
 
     public function ruleTriggers(): HasMany

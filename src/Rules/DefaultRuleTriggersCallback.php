@@ -19,6 +19,13 @@ class DefaultRuleTriggersCallback implements RuleTriggersCallback
         $triggers = $this->rule->getTriggers()->sortBy('order');
         $isOrMode = $this->rule->isOrTriggers();
 
+
+//        if ($triggers->map(fn(EmbedRuleTrigger $trigger) => $trigger->getType()->identifier())->filter(fn($type
+//        ) => 'infolist_view')) {
+////            dump($this->target);
+//        }
+
+
         foreach ($triggers as $trigger) {
             /**@var EmbedRuleTrigger $trigger */
             $triggered = $trigger
