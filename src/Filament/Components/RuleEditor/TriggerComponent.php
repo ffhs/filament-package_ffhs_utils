@@ -34,8 +34,8 @@ class TriggerComponent extends DragDropGroup
                 ->options($this->getTriggerOptions(...))
                 ->selectablePlaceholder()
                 ->nullable(false)
+                ->hiddenLabel()
                 ->required()
-                ->label('')
                 ->live()
                 ->afterStateUpdated(function ($set, $state) {
                     $components = $this->getTrigger($state)?->getConfigurationSchema() ?? [];
@@ -48,7 +48,7 @@ class TriggerComponent extends DragDropGroup
         ]);
     }
 
-    protected function getTriggerOptions(): array
+    protected function getTriggerOptions($state): array
     {
         return collect($this->getTriggers())
             ->map(fn(TriggerType $trigger) => [
