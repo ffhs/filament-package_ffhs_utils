@@ -61,6 +61,10 @@ export default function dragDropGroup({group, canSort, statePath, wire, orderKey
         onAdd(evt) {
             const parent = evt.from.closest('.drag-drop--group');
 
+            if (parent === null) {
+                return;
+            }
+
             const fromGroup = Alpine.mergeProxies(parent._x_dataStack);
             const fromState = this.getStateEntriesArray(wire.get(fromGroup.statePath));
             const movedEntry = fromState[evt.oldIndex];
