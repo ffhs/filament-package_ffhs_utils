@@ -47,8 +47,8 @@
                         $style = '--col-span-item: min('. $itemSize .', var(--cols-parent)); ';
 
                         if($gridColumn){
-                            $classes .= 'col-start-[var(--col-start-item)]';
-                            $style .= '--col-start-item: ' . $itemSize .'; ';
+                            $classes .= ' col-start-[var(--col-start-item)]';
+                            $style .= ' --col-start-item: ' . $itemSize .'; ';
                         }
 
                     }
