@@ -27,6 +27,9 @@ export default function dragDropGroup({group, canSort, statePath, wire, orderKey
             return stateEntries
         },
         getStateEntriesArray(state) {
+            if (state === undefined) return []
+            if (typeof state !== 'object') return []
+            if (Array.isArray(state)) return state.map((item, index) => [index, item])
             return Object.entries(state).sort((a, b) => {
                 const posA = a[1][orderKey] ?? Infinity; // Use Infinity if valueposition is undefined
                 const posB = b[1][orderKey] ?? Infinity;
@@ -60,6 +63,10 @@ export default function dragDropGroup({group, canSort, statePath, wire, orderKey
         },
         onAdd(evt) {
             const parent = evt.from.closest('.drag-drop--group');
+
+            if (parent === null) {
+                return;
+            }
 
             const fromGroup = Alpine.mergeProxies(parent._x_dataStack);
             const fromState = this.getStateEntriesArray(wire.get(fromGroup.statePath));
