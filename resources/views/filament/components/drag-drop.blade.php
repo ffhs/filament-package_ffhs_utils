@@ -48,7 +48,7 @@
 
                         if($gridColumn){
                             $classes .= ' col-start-[var(--col-start-item)]';
-                            $style .= ' --col-start-item: ' . $itemSize .'; ';
+                            $style .= ' --col-start-item: ' . $gridColumn .'; ';
                         }
 
                     }
