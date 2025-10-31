@@ -4,6 +4,7 @@ namespace Ffhs\FfhsUtils\Filament\Components\RuleEditor;
 
 use Ffhs\FfhsUtils\Contracts\Rules\EventType;
 use Ffhs\FfhsUtils\Filament\Components\DragDrop\DragDropGroup;
+use Ffhs\FfhsUtils\Filament\Components\ElevatedActions;
 use Ffhs\FfhsUtils\Traits\CanLoadDefaultFromComponents;
 use Filament\Forms\Components\Select;
 use Filament\Schemas\Components\Group;
@@ -24,6 +25,9 @@ class EventComponent extends DragDropGroup
         );
 
         $this->schema([
+            ElevatedActions::make([
+                RuleRemoveAction::make(),
+            ]),
             Select::make('type')
                 ->options($this->getEventOptions(...))
                 ->selectablePlaceholder()
