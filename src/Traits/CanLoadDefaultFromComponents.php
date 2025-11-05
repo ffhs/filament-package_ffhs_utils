@@ -2,6 +2,8 @@
 
 namespace Ffhs\FfhsUtils\Traits;
 
+use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
 use Filament\Forms\Components\Field;
 use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Group;
@@ -29,13 +31,6 @@ trait CanLoadDefaultFromComponents
                 return null;
             }
 
-            public function getSchemaComponent(
-                string $key,
-                bool $withHidden = false,
-                ?Component $skipComponentChildContainersWhileSearching = null
-            ): Component {
-                return Group::make();
-            }
 
             public function currentlyValidatingSchema(?Schema $schema): void
             {
@@ -49,6 +44,14 @@ trait CanLoadDefaultFromComponents
             public function getSchema(string $name): Schema
             {
                 return Schema::make($this);
+            }
+
+            public function getSchemaComponent(
+                string $key,
+                bool $withHidden = false,
+                array $skipComponentsChildContainersWhileSearching = []
+            ): Component|Action|ActionGroup|null {
+                return Group::make();
             }
         };
 
