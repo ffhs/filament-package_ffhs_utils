@@ -48,7 +48,8 @@ compile({
     entryPoints: [
         './resources/js/components/drag-drop.js',
         './resources/js/components/drag-drop_action.js',
-        './resources/js/components/drag-drop_select_action.js'
+        './resources/js/components/drag-drop_select_action.js',
+        './resources/js/components/path_selector.js'
     ],
     outdir: './resources/dist/js/',
 }).then(() => {

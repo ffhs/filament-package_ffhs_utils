@@ -4,6 +4,8 @@
     "scripts": {
         "dev:styles-drag-drop": "npx tailwindcss -i resources/css/drag-drop/drag-drop.css -o ./resources/dist/css/drag-drop.css --postcss --watch",
         "build:styles-drag-drop": "npx tailwindcss -i resources/css/drag-drop/drag-drop.css -o ./resources/dist/css/drag-drop.css --postcss --minify",
+        "dev:styles-path-selector": "npx tailwindcss -i resources/css/path-selector/path-selector.css -o ./resources/dist/css/path-selector.css --postcss --watch",
+        "build:styles-path-selector": "npx tailwindcss -i resources/css/path-selector/path-selector.css -o ./resources/dist/css/path-selector.css --postcss --minify",
         "dev:scripts": "node bin/build.js --dev",
         "dev:update": "watch 'cd ../../../ && ./vendor/bin/sail artisan filament:assets' ./resources/dist/",
         "dev": "npm-run-all --parallel dev:*",

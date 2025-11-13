@@ -3,7 +3,7 @@ export default {
     darkMode: 'class',
     content: [
         '../../views/filament/components/drag-drop.blade.php',
-        '../../../src/Filament/DragDrop/**/*.php',
+        '../../../src/Filament/Components/DragDrop/**/*.php',
     ],
     theme: {
         extend: {},
