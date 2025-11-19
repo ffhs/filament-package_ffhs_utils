@@ -3,7 +3,7 @@
 namespace Ffhs\FfhsUtils\Filament\Components;
 
 use Closure;
-use Ffhs\FfhsWorkflows\Facades\FfhsWorkflows;
+use Ffhs\FfhsUtils\Facades\FfhsUtils;
 use Filament\Forms\Components\Field;
 use Filament\Schemas\Components\Concerns\CanBeCompact;
 use Filament\Schemas\JsContent;
@@ -67,7 +67,7 @@ class PathSelector extends Field
 
     protected function setUp(): void
     {
-        $this->placeHolder(FfhsWorkflows::__('components.path_selector.default_placeholder'));
+        $this->placeHolder(FfhsUtils::__('components.path_selector.default_placeholder'));
         $this->helperText(JsContent::make('$state'));
         $this->pathSelectorRules();
     }
