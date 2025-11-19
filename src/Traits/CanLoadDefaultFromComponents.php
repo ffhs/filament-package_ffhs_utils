@@ -2,8 +2,6 @@
 
 namespace Ffhs\FfhsUtils\Traits;
 
-use Filament\Actions\Action;
-use Filament\Actions\ActionGroup;
 use Filament\Forms\Components\Field;
 use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Group;
@@ -50,7 +48,7 @@ trait CanLoadDefaultFromComponents
                 string $key,
                 bool $withHidden = false,
                 array $skipComponentsChildContainersWhileSearching = []
-            ): Component|Action|ActionGroup|null {
+            ): Component {
                 return Group::make();
             }
         };

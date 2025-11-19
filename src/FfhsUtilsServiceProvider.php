@@ -85,11 +85,17 @@ class FfhsUtilsServiceProvider extends PackageServiceProvider
     protected function getAssets(): array
     {
         $distJs = __DIR__ . '/../resources/dist/js/';
+        $distCss = __DIR__ . '/../resources/dist/css/';
         return [
+            //Drag And Drop
             AlpineComponent::make('drag-drop', $distJs . 'drag-drop.js')->loadedOnRequest(),
             AlpineComponent::make('drag-drop_action', $distJs . 'drag-drop_action.js')->loadedOnRequest(),
             AlpineComponent::make('drag-drop_select_action', $distJs . 'drag-drop_select_action.js')->loadedOnRequest(),
-            Css::make('drag-drop', __DIR__ . '/../resources/dist/css/drag-drop.css')->loadedOnRequest(),
+            Css::make('drag-drop', $distCss . 'drag-drop.css')->loadedOnRequest(),
+
+            //Path Selector
+            AlpineComponent::make('path_selector', $distJs . 'path_selector.js')->loadedOnRequest(),
+            Css::make('path_selector', $distCss . 'path-selector.css')->loadedOnRequest(),
         ];
     }
 
