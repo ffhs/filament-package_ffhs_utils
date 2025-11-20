@@ -48,7 +48,7 @@ class TriggerComponent extends DragDropGroup
         ]);
     }
 
-    protected function getTriggerOptions(array $state): array
+    protected function getTriggerOptions(mixed $state): array
     {
         return collect($this->getTriggers())
             ->map(fn(TriggerType $trigger) => [
