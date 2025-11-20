@@ -174,9 +174,9 @@ class PathSelector extends Field
                 $currentOptions = $items;
 
                 foreach ($path as $index => $segment) {
-                    $currentValue = $currentOptions[$segment];
+                    $currentValue = $currentOptions[$segment] ?? null;
 
-                    if (!is_string($currentValue) && !is_array($currentValue)) {
+                    if (is_null($currentValue)) {
                         $currentPath = implode('.', array_slice($path, 0, $index + 1));
                         $fail("Invalid path structure at segment '{$segment}' in path '{$currentPath}'.");
                         return;
