@@ -18,12 +18,10 @@ export default function dragDropGroup({group, canSort, statePath, wire, orderKey
                 preventOnFilter: false,
                 onEnd: (evt) => this.onEnd(evt),
                 onRemove: (evt) => this.onRemove(evt),
-                onAdd: (evt) => this.onAdd(evt)
             });
         },
         reCreateOrderFromArray(stateEntries) {
             stateEntries.forEach(([_, object], index) => object[orderKey] = index)
-
             return stateEntries
         },
         getStateEntriesArray(state) {
@@ -37,6 +35,7 @@ export default function dragDropGroup({group, canSort, statePath, wire, orderKey
             })
         },
         onEnd(evt) {
+
             if (evt.oldIndex !== evt.newIndex && evt.from === evt.to) {
                 // Same group reordering
                 let stateEntries = this.getStateEntriesArray(wire.get(this.statePath));
@@ -45,40 +44,31 @@ export default function dragDropGroup({group, canSort, statePath, wire, orderKey
                 stateEntries.splice(evt.newIndex, 0, movedEntry);
                 stateEntries = this.reCreateOrderFromArray(stateEntries);
 
-                wire.set(this.statePath, Object.fromEntries(stateEntries), this.live);
-            } else if (evt.from !== evt.to) {
-                wire.$refresh();
+                wire.set(this.statePath, Object.fromEntries(stateEntries), false);
             }
         },
         onRemove(evt) {
-            // Item moved between different groups
-            const state = wire.get(this.statePath);
-            let stateEntries = this.getStateEntriesArray(state);
+            const newComponent = evt.to.closest('.drag-drop--group');
+            const newDragDropGroup = Alpine.mergeProxies(newComponent._x_dataStack);
+            let newStates = this.getStateEntriesArray(wire.get(newDragDropGroup.statePath));
+            let oldStates = this.getStateEntriesArray(wire.get(this.statePath));
+            let movedEntry = oldStates[evt.oldIndex];
 
             // Remove the item from source group
-            stateEntries.splice(evt.oldIndex, 1);
-            stateEntries = this.reCreateOrderFromArray(stateEntries);
+            console.log('remove');
+            oldStates.splice(evt.oldIndex, 1);
+            oldStates = this.reCreateOrderFromArray(oldStates);
 
-            wire.set(this.statePath, Object.fromEntries(stateEntries), false);
+            wire.set(this.statePath, Object.fromEntries(oldStates), false);
+
+            // Add to the new group
+            console.log('add');
+            newStates.splice(evt.newIndex, 0, movedEntry);
+            newStates = this.reCreateOrderFromArray(newStates);
+
+            wire.set(newDragDropGroup.statePath, Object.fromEntries(newStates), false);
+
+            wire.$refresh();
         },
-        onAdd(evt) {
-            const parent = evt.from.closest('.drag-drop--group');
-
-            if (parent === null) {
-                return;
-            }
-
-            const fromGroup = Alpine.mergeProxies(parent._x_dataStack);
-            const fromState = this.getStateEntriesArray(wire.get(fromGroup.statePath));
-            const movedEntry = fromState[evt.oldIndex];
-
-            const state = wire.get(this.statePath);
-            let stateEntries = this.getStateEntriesArray(state);
-
-            stateEntries.splice(evt.newIndex, 0, movedEntry);
-            stateEntries = this.reCreateOrderFromArray(stateEntries);
-
-            wire.set(this.statePath, Object.fromEntries(stateEntries), false);
-        }
     }
 }
