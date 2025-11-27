@@ -117,6 +117,11 @@ class PathSelector extends Field
                 $currentOptions = $items;
 
                 foreach ($path as $index => $segment) {
+                    if (!array_key_exists($segment, $currentOptions)) {
+                        $fail("The path '{$value}' doesnt exist.");
+                        continue;
+                    }
+
                     $currentValue = $currentOptions[$segment];
 
                     // If it's a string (terminal) but not the last segment, it's invalid
@@ -147,6 +152,12 @@ class PathSelector extends Field
                 $lastValue = null;
 
                 foreach ($path as $segment) {
+
+                    if (!array_key_exists($segment, $currentOptions)) {
+                        $fail("The path '{$value}' does not exist.");
+                        return;
+                    }
+
                     $lastValue = $currentOptions[$segment];
 
                     if (is_array($lastValue)) {
