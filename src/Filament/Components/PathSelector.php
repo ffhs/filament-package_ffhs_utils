@@ -85,15 +85,23 @@ class PathSelector extends Field
 
                 $path = explode('.', $value);
                 $items = $component->getItems();
+                $types = $component->getTypes();
                 $currentOptions = $items;
                 $currentPath = '';
+                $lastSegment = null;
 
                 foreach ($path as $index => $segment) {
                     $currentPath .= ($currentPath ? '.' : '') . $segment;
 
+
                     if (!array_key_exists($segment, $currentOptions)) {
-                        $fail("The path segment '{$segment}' at position " . ($index + 1) . " is not valid.");
-                        return;
+
+                        if (!array_key_exists($lastSegment, $types) || !array_key_exists($segment,
+                                $types[$lastSegment])) {
+                            $fail("The path segment '{$segment}' at position " . ($index + 1) . " is not valid.");
+                            return;
+                        }
+                        $currentOptions = $types[$lastSegment];
                     }
 
                     $currentValue = $currentOptions[$segment];
@@ -101,103 +109,38 @@ class PathSelector extends Field
                     if (is_array($currentValue)) {
                         $currentOptions = $currentValue;
                     }
+
+                    $lastSegment = $segment;
                 }
             },
 
-            // Rule 2: Check that terminal nodes don't have sub-paths
-            fn(PathSelector $component): Closure => static function (string $attribute, $value, Closure $fail) use (
-                $component
-            ) {
-                if (empty($value)) {
-                    return;
-                }
 
-                $path = explode('.', $value);
-                $items = $component->getItems();
-                $currentOptions = $items;
-
-                foreach ($path as $index => $segment) {
-                    if (!array_key_exists($segment, $currentOptions)) {
-                        $fail("The path '{$value}' doesnt exist.");
-                        continue;
-                    }
-
-                    $currentValue = $currentOptions[$segment];
-
-                    // If it's a string (terminal) but not the last segment, it's invalid
-                    if (is_string($currentValue) && $index !== count($path) - 1) {
-                        $currentPath = implode('.', array_slice($path, 0, $index + 1));
-                        $fail("The path '{$currentPath}' cannot have sub-paths as it points to a terminal type.");
-                        return;
-                    }
-
-                    if (is_array($currentValue)) {
-                        $currentOptions = $currentValue;
-                    }
-                }
-            },
-
-            // Rule 3: Check that terminal types exist in types array
-            fn(PathSelector $component): Closure => static function (string $attribute, $value, Closure $fail) use (
-                $component
-            ) {
-                if (empty($value)) {
-                    return;
-                }
-
-                $path = explode('.', $value);
-                $items = $component->getItems();
-                $types = $component->getTypes();
-                $currentOptions = $items;
-                $lastValue = null;
-
-                foreach ($path as $segment) {
-
-                    if (!array_key_exists($segment, $currentOptions)) {
-                        $fail("The path '{$value}' does not exist.");
-                        return;
-                    }
-
-                    $lastValue = $currentOptions[$segment];
-
-                    if (is_array($lastValue)) {
-                        $currentOptions = $lastValue;
-                    }
-                }
-
-                // If the final value is a string (type), check if it exists in types
-                if (is_string($lastValue) && !array_key_exists($lastValue, $types)) {
-                    $fail("The type '{$lastValue}' referenced in the path does not exist.");
-                    return;
-                }
-            },
-
-            // Rule 4: Validate path structure (only arrays and strings allowed)
-            fn(PathSelector $component): Closure => static function (string $attribute, $value, Closure $fail) use (
-                $component
-            ) {
-                if (empty($value)) {
-                    return;
-                }
-
-                $path = explode('.', $value);
-                $items = $component->getItems();
-                $currentOptions = $items;
-
-                foreach ($path as $index => $segment) {
-                    $currentValue = $currentOptions[$segment] ?? null;
-
-                    if (is_null($currentValue)) {
-                        $currentPath = implode('.', array_slice($path, 0, $index + 1));
-                        $fail("Invalid path structure at segment '{$segment}' in path '{$currentPath}'.");
-                        return;
-                    }
-
-                    if (is_array($currentValue)) {
-                        $currentOptions = $currentValue;
-                    }
-                }
-            }
+            // Rule 2: Validate path structure (only arrays and strings allowed)
+//            fn(PathSelector $component): Closure => static function (string $attribute, $value, Closure $fail) use (
+//                $component
+//            ) {
+//                if (empty($value)) {
+//                    return;
+//                }
+//
+//                $path = explode('.', $value);
+//                $items = $component->getItems();
+//                $currentOptions = $items;
+//
+//                foreach ($path as $index => $segment) {
+//                    $currentValue = $currentOptions[$segment] ?? null;
+//
+//                    if (is_null($currentValue)) {
+//                        $currentPath = implode('.', array_slice($path, 0, $index + 1));
+//                        $fail("Invalid path structure at segment '{$segment}' in path '{$currentPath}'.");
+//                        return;
+//                    }
+//
+//                    if (is_array($currentValue)) {
+//                        $currentOptions = $currentValue;
+//                    }
+//                }
+//            }
         ]);
     }
 }
