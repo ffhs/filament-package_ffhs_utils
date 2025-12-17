@@ -1,6 +1,6 @@
 <?php
 
-namespace Exceptions;
+namespace Ffhs\FfhsUtils\Exceptions;
 
 class NoTypeForExtractSettings extends \Exception
 {
