@@ -11,7 +11,7 @@ interface Type
     public static function getTypeFromIdentifier(string $identifier): ?static;
 
     /**
-     * @return array<Type>
+     * @return array<static>
      */
     public static function getAllTypes(): array;
 
