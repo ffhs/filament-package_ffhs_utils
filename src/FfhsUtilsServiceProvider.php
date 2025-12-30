@@ -2,13 +2,11 @@
 
 namespace Ffhs\FfhsUtils;
 
-use Ffhs\FfhsUtils\Commands\FfhsUtilsCommand;
-use Ffhs\FfhsUtils\Testing\TestsFfhsUtils;
+use Filament\Support\Assets\AlpineComponent;
 use Filament\Support\Assets\Asset;
+use Filament\Support\Assets\Css;
 use Filament\Support\Facades\FilamentAsset;
 use Filament\Support\Facades\FilamentIcon;
-use Illuminate\Filesystem\Filesystem;
-use Livewire\Features\SupportTesting\Testable;
 use Spatie\LaravelPackageTools\Commands\InstallCommand;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
@@ -18,6 +16,7 @@ class FfhsUtilsServiceProvider extends PackageServiceProvider
     public static string $name = 'filament-package_ffhs_utils';
 
     public static string $viewNamespace = 'filament-package_ffhs_utils';
+    public static string $assetName = 'ffhs/filament-package_ffhs_utils';
 
     public function configurePackage(Package $package): void
     {
@@ -31,28 +30,14 @@ class FfhsUtilsServiceProvider extends PackageServiceProvider
             ->hasInstallCommand(function (InstallCommand $command) {
                 $command
                     ->publishConfigFile()
-                    ->publishMigrations()
-                    ->askToRunMigrations()
                     ->askToStarRepoOnGitHub('ffhs/filament-package_ffhs_utils');
             });
 
-        $configFileName = $package->shortName();
 
-        if (file_exists($package->basePath("/../config/{$configFileName}.php"))) {
-            $package->hasConfigFile();
-        }
-
-        if (file_exists($package->basePath('/../database/migrations'))) {
-            $package->hasMigrations($this->getMigrations());
-        }
-
-        if (file_exists($package->basePath('/../resources/lang'))) {
-            $package->hasTranslations();
-        }
-
-        if (file_exists($package->basePath('/../resources/views'))) {
-            $package->hasViews(static::$viewNamespace);
-        }
+        $package->hasConfigFile();
+        $package->hasMigrations($this->getMigrations());
+        $package->hasTranslations();
+        $package->hasViews(static::$viewNamespace);
     }
 
     public function packageRegistered(): void
@@ -67,6 +52,7 @@ class FfhsUtilsServiceProvider extends PackageServiceProvider
             $this->getAssetPackageName()
         );
 
+
         FilamentAsset::registerScriptData(
             $this->getScriptData(),
             $this->getAssetPackageName()
@@ -76,21 +62,21 @@ class FfhsUtilsServiceProvider extends PackageServiceProvider
         FilamentIcon::register($this->getIcons());
 
         // Handle Stubs
-        if (app()->runningInConsole()) {
-            foreach (app(Filesystem::class)->files(__DIR__ . '/../stubs/') as $file) {
-                $this->publishes([
-                    $file->getRealPath() => base_path("stubs/filament-package_ffhs_utils/{$file->getFilename()}"),
-                ], 'filament-package_ffhs_utils-stubs');
-            }
-        }
+//        if (app()->runningInConsole()) {
+//            foreach (app(Filesystem::class)->files(__DIR__ . '/../stubs/') as $file) {
+//                $this->publishes([
+//                    $file->getRealPath() => base_path("stubs/filament-package_ffhs_utils/{$file->getFilename()}"),
+//                ], 'filament-package_ffhs_utils-stubs');
+//            }
+//        }
 
         // Testing
-        Testable::mixin(new TestsFfhsUtils);
+        //Testable::mixin(new TestsFfhsUtils);
     }
 
     protected function getAssetPackageName(): ?string
     {
-        return 'ffhs/filament-package_ffhs_utils';
+        return static::$assetName;
     }
 
     /**
@@ -98,10 +84,18 @@ class FfhsUtilsServiceProvider extends PackageServiceProvider
      */
     protected function getAssets(): array
     {
+        $distJs = __DIR__ . '/../resources/dist/js/';
+        $distCss = __DIR__ . '/../resources/dist/css/';
         return [
-            // AlpineComponent::make('filament-package_ffhs_utils', __DIR__ . '/../resources/dist/components/filament-package_ffhs_utils.js'),
-            // Css::make('filament-package_ffhs_utils-styles', __DIR__ . '/../resources/dist/filament-package_ffhs_utils.css'),
-            // Js::make('filament-package_ffhs_utils-scripts', __DIR__ . '/../resources/dist/filament-package_ffhs_utils.js'),
+            //Drag And Drop
+            AlpineComponent::make('drag-drop', $distJs . 'drag-drop.js')->loadedOnRequest(),
+            AlpineComponent::make('drag-drop_action', $distJs . 'drag-drop_action.js')->loadedOnRequest(),
+            AlpineComponent::make('drag-drop_select_action', $distJs . 'drag-drop_select_action.js')->loadedOnRequest(),
+            Css::make('drag-drop', $distCss . 'drag-drop.css')->loadedOnRequest(),
+
+            //Path Selector
+            AlpineComponent::make('path_selector', $distJs . 'path_selector.js')->loadedOnRequest(),
+            Css::make('path_selector', $distCss . 'path-selector.css')->loadedOnRequest(),
         ];
     }
 
@@ -110,9 +104,7 @@ class FfhsUtilsServiceProvider extends PackageServiceProvider
      */
     protected function getCommands(): array
     {
-        return [
-            FfhsUtilsCommand::class,
-        ];
+        return [];
     }
 
     /**
@@ -145,7 +137,7 @@ class FfhsUtilsServiceProvider extends PackageServiceProvider
     protected function getMigrations(): array
     {
         return [
-            'create_filament-package_ffhs_utils_table',
+            'create_rules_tables'
         ];
     }
 }

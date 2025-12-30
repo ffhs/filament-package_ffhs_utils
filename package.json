@@ -2,11 +2,27 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "node bin/build.js --dev",
-        "build": "node bin/build.js"
+        "dev:styles-drag-drop": "npx tailwindcss -i resources/css/drag-drop/drag-drop.css -o ./resources/dist/css/drag-drop.css --postcss --watch",
+        "build:styles-drag-drop": "npx tailwindcss -i resources/css/drag-drop/drag-drop.css -o ./resources/dist/css/drag-drop.css --postcss --minify",
+        "dev:styles-path-selector": "npx tailwindcss -i resources/css/path-selector/path-selector.css -o ./resources/dist/css/path-selector.css --postcss --watch",
+        "build:styles-path-selector": "npx tailwindcss -i resources/css/path-selector/path-selector.css -o ./resources/dist/css/path-selector.css --postcss --minify",
+        "dev:scripts": "node bin/build.js --dev",
+        "dev:update": "watch 'cd ../../../ && ./vendor/bin/sail artisan filament:assets' ./resources/dist/",
+        "dev": "npm-run-all --parallel dev:*",
+        "build": "npm-run-all --parallel build:*",
+        "build:scripts": "node bin/build.js"
     },
     "devDependencies": {
+        "@tailwindcss/forms": "^0.5.10",
+        "@tailwindcss/typography": "^0.5.16",
         "esbuild": "^0.25.5",
-        "prettier": "^3.5.3"
+        "npm-run-all": "^4.1.5",
+        "postcss": "^8.4.26",
+        "postcss-import": "^15.1.0",
+        "prettier": "^3.5.3",
+        "tailwindcss": "^4.1.11",
+        "watch": "^0.13.0",
+        "@tailwindcss/cli": "^4.1.11",
+        "interactjs": "^1.10.27"
     }
 }

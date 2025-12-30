@@ -1,0 +1,7 @@
+@import 'tailwindcss';
+
+@config './tailwind.config.js';
+
+.path_selector__select_group {
+    @apply flex flex-wrap gap-4 mb-1;
+}
