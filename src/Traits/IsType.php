@@ -50,7 +50,7 @@ trait IsType
 
 
     /**
-     * @return array<string, static>
+     * @return array<string, class-string<static>>
      */
     public static function getAllTypes(): array
     {
